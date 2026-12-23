@@ -1,4 +1,9 @@
 >>SOURCE FORMAT FREE
+*> ファイル概要: 仕入先請求書と検品データの自動照合（3-way match）
+*> 処理概要: 固定長入力レコードを検証し、業務計算と集計を実行する。
+*> 入力概要: *_input.datから業務キー、金額、レート、数量、日付、状態を受け取る。
+*> 出力概要: *_output.datへ処理明細を、*_report.datへ件数・合計・エラーを出力する。
+*> サンプル番号: 087。実装内容は業務フォルダーごとに個別設定する。
 IDENTIFICATION DIVISION.
 PROGRAM-ID. SAMPLE_087.
 

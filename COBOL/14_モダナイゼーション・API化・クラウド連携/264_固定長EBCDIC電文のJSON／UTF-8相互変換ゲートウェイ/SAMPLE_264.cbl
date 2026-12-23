@@ -1,4 +1,9 @@
 >>SOURCE FORMAT FREE
+*> ファイル概要: 固定長EBCDIC電文のJSON／UTF-8相互変換ゲートウェイ
+*> 処理概要: 固定長入力レコードを検証し、業務計算と集計を実行する。
+*> 入力概要: *_input.datから業務キー、金額、レート、数量、日付、状態を受け取る。
+*> 出力概要: *_output.datへ処理明細を、*_report.datへ件数・合計・エラーを出力する。
+*> サンプル番号: 264。実装内容は業務フォルダーごとに個別設定する。
 IDENTIFICATION DIVISION.
 PROGRAM-ID. SAMPLE_264.
 
