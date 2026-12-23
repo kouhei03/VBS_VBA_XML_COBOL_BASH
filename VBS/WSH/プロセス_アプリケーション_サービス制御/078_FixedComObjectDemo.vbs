@@ -8,18 +8,11 @@ Option Explicit
 ' 変数宣言ブロック
 ' =========================
 ' 詳細設定: 処理で使用するオブジェクト、引数、状態値、パス、集計値を実行前に宣言し、スコープと役割を明確にします。
+
 Dim fso
 Dim tempFolder
 ' 処理: FileSystemObjectの固定COM呼び出し例。
 Set fso = CreateObject("Scripting.FileSystemObject")
 Set tempFolder = fso.GetSpecialFolder(2)
-' =========================
-' コンソール出力ブロック
-' =========================
-' 詳細設定: 処理結果、警告、取得値、エラー内容をコンソールへ整形して出力し、表示形式と改行を統一します。
 WScript.Echo "COM object=" & TypeName(fso)
-' =========================
-' コンソール出力ブロック
-' =========================
-' 詳細設定: 処理結果、警告、取得値、エラー内容をコンソールへ整形して出力し、表示形式と改行を統一します。
 WScript.Echo "TEMP=" & tempFolder.Path

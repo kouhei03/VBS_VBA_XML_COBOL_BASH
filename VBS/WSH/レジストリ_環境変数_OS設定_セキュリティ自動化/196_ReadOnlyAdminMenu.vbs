@@ -8,96 +8,41 @@ Option Explicit
 ' 変数宣言ブロック
 ' =========================
 ' 詳細設定: 処理で使用するオブジェクト、引数、状態値、パス、集計値を実行前に宣言し、スコープと役割を明確にします。
+
 Dim choice
 Dim shell
 Dim env
 Dim value
 Dim keyPath
-' =========================
-' コンソール出力ブロック
-' =========================
-' 詳細設定: 処理結果、警告、取得値、エラー内容をコンソールへ整形して出力し、表示形式と改行を統一します。
 WScript.Echo "1. Current user PATH (value omitted)"
-' =========================
-' コンソール出力ブロック
-' =========================
-' 詳細設定: 処理結果、警告、取得値、エラー内容をコンソールへ整形して出力し、表示形式と改行を統一します。
 WScript.Echo "2. UAC EnableLUA status"
-' =========================
-' コンソール出力ブロック
-' =========================
-' 詳細設定: 処理結果、警告、取得値、エラー内容をコンソールへ整形して出力し、表示形式と改行を統一します。
 WScript.Echo "0. Exit"
-' =========================
-' コンソール出力ブロック
-' =========================
-' 詳細設定: 処理結果、警告、取得値、エラー内容をコンソールへ整形して出力し、表示形式と改行を統一します。
 WScript.StdOut.Write "Select: "
 choice = Trim(WScript.StdIn.ReadLine)
 Set shell = CreateObject("WScript.Shell")
 Select Case choice
-    Case "1"
-        Set env = shell.Environment("USER")
-' =========================
-' 条件分岐ブロック
-' =========================
-' 詳細設定: 実行条件、存在状態、取得値、エラー値を判定し、該当時と非該当時の処理を分けます。
-        If env("PATH") = "" Then
-' =========================
-' コンソール出力ブロック
-' =========================
-' 詳細設定: 処理結果、警告、取得値、エラー内容をコンソールへ整形して出力し、表示形式と改行を統一します。
-            WScript.Echo "User PATH is empty or not set."
-        Else
-' =========================
-' コンソール出力ブロック
-' =========================
-' 詳細設定: 処理結果、警告、取得値、エラー内容をコンソールへ整形して出力し、表示形式と改行を統一します。
-            WScript.Echo "User PATH is configured; value omitted."
-        End If
-    Case "2"
-        keyPath = "HKEY_LOCAL_MACHINE\SOFTWARE\Microsoft\Windows\CurrentVersion\Policies\System\EnableLUA"
-        On Error Resume Next
-        ' 処理: 対象のレジストリ値を読み取ります。
-        value = shell.RegRead(keyPath)
-' =========================
-' 条件分岐ブロック
-' =========================
-' 詳細設定: 実行条件、存在状態、取得値、エラー値を判定し、該当時と非該当時の処理を分けます。
-        If Err.Number = 0 Then
-' =========================
-' コンソール出力ブロック
-' =========================
-' 詳細設定: 処理結果、警告、取得値、エラー内容をコンソールへ整形して出力し、表示形式と改行を統一します。
-            WScript.Echo "EnableLUA=" & value
-        Else
-' =========================
-' コンソール出力ブロック
-' =========================
-' 詳細設定: 処理結果、警告、取得値、エラー内容をコンソールへ整形して出力し、表示形式と改行を統一します。
-            WScript.Echo "EnableLUA is unavailable: " & Err.Description
-' =========================
-' 終了処理ブロック
-' =========================
-' 詳細設定: 正常終了または検証失敗時の終了コードを設定し、呼び出し元へ処理結果を伝えてスクリプトを停止します。
-            WScript.Quit 1
-        End If
-        On Error GoTo 0
-    Case "0"
-' =========================
-' コンソール出力ブロック
-' =========================
-' 詳細設定: 処理結果、警告、取得値、エラー内容をコンソールへ整形して出力し、表示形式と改行を統一します。
-        WScript.Echo "No changes made."
-    Case Else
-' =========================
-' コンソール出力ブロック
-' =========================
-' 詳細設定: 処理結果、警告、取得値、エラー内容をコンソールへ整形して出力し、表示形式と改行を統一します。
-        WScript.Echo "Invalid selection."
-' =========================
-' 終了処理ブロック
-' =========================
-' 詳細設定: 正常終了または検証失敗時の終了コードを設定し、呼び出し元へ処理結果を伝えてスクリプトを停止します。
-        WScript.Quit 2
+Case "1"
+    Set env = shell.Environment("USER")
+    If env("PATH") = "" Then
+        WScript.Echo "User PATH is empty or not set."
+    Else
+        WScript.Echo "User PATH is configured; value omitted."
+    End If
+Case "2"
+    keyPath = "HKEY_LOCAL_MACHINE\SOFTWARE\Microsoft\Windows\CurrentVersion\Policies\System\EnableLUA"
+    On Error Resume Next
+    ' 処理: 対象のレジストリ値を読み取ります。
+    value = shell.RegRead(keyPath)
+    If Err.Number = 0 Then
+        WScript.Echo "EnableLUA=" & value
+    Else
+        WScript.Echo "EnableLUA is unavailable: " & Err.Description
+        WScript.Quit 1
+    End If
+    On Error GoTo 0
+Case "0"
+    WScript.Echo "No changes made."
+Case Else
+    WScript.Echo "Invalid selection."
+    WScript.Quit 2
 End Select

@@ -11,6 +11,7 @@ Option Explicit
 ' 変数宣言ブロック
 ' =========================
 ' 詳細設定: この処理で使用するオブジェクト、引数、集計結果、パス等の型をVBScriptの実行前に明示します。
+
 Dim serviceName
 Dim validator
 Dim service
@@ -23,41 +24,23 @@ Dim found
 Dim stateText
 ' 処理解説: 必要な引数の数が合わない場合、使い方を表示して終了します。
 If WScript.Arguments.Count <> 1 Then
-' =========================
-' コンソール出力ブロック
-' =========================
-' 詳細設定: 処理結果、警告、取得情報、エラー内容をコンソールへ整形して出力します。文字列連結時は改行やタブを適切に使います。
     WScript.Echo "Usage: cscript //nologo 108_CascadeStopImpactPreview.vbs <service-name>"
-' =========================
-' 終了処理ブロック
-' =========================
-' 詳細設定: 処理不能または検証失敗時の終了コードと、呼び出し元へ伝えるメッセージを設定してスクリプトを停止します。
     WScript.Quit 2
 End If
 serviceName = Trim(WScript.Arguments(0))
 Set validator = New RegExp
 ' 処理解説: 引数に許可する文字を限定して名前を検証します。
 validator.Pattern = "^[A-Za-z0-9_.-]+$"
-' =========================
-' 条件分岐ブロック
-' =========================
-' 詳細設定: 事前条件、ファイルやサービスの存在状態、取得値を判定し、該当時と非該当時の処理を分岐します。
 If Not validator.Test(serviceName) Then
-' =========================
-' コンソール出力ブロック
-' =========================
-' 詳細設定: 処理結果、警告、取得情報、エラー内容をコンソールへ整形して出力します。文字列連結時は改行やタブを適切に使います。
     WScript.Echo "Invalid service name."
-' =========================
-' 終了処理ブロック
-' =========================
-' 詳細設定: 処理不能または検証失敗時の終了コードと、呼び出し元へ伝えるメッセージを設定してスクリプトを停止します。
     WScript.Quit 2
 End If
+
 ' =========================
 ' ローカルWMI接続ブロック
 ' =========================
 ' 詳細設定: \\.\root\cimv2へ接続してローカルコンピューターのサービス情報を取得します。変更操作が必要な場合は、対象クラスと権限に注意します。
+
 Set service = GetObject("winmgmts:\\.\root\cimv2")
 ' 処理解説: WMIの Win32_DependentService を照会し、Antecedent, Dependent を取得します。
 Set relations = service.ExecQuery("SELECT Antecedent, Dependent FROM Win32_DependentService")
@@ -65,38 +48,26 @@ Set relations = service.ExecQuery("SELECT Antecedent, Dependent FROM Win32_Depen
 Set services = service.ExecQuery("SELECT Name, State FROM Win32_Service")
 marker = "Name=""" & serviceName & """"
 found = False
+
 ' =========================
 ' 照会結果反復ブロック
 ' =========================
 ' 詳細設定: 照会またはコレクションで取得した各要素を順番に処理し、表示、判定、集計、またはファイル出力を行います。
+
 For Each relation In relations
-' =========================
-' 条件分岐ブロック
-' =========================
-' 詳細設定: 事前条件、ファイルやサービスの存在状態、取得値を判定し、該当時と非該当時の処理を分岐します。
     If InStr(1, relation.Antecedent, marker, vbTextCompare) > 0 Then
         stateText = "Unknown"
-' =========================
-' 照会結果反復ブロック
-' =========================
-' 詳細設定: 照会またはコレクションで取得した各要素を順番に処理し、表示、判定、集計、またはファイル出力を行います。
+
+        ' =========================
+        ' 照会結果反復ブロック
+        ' =========================
+        ' 詳細設定: 照会またはコレクションで取得した各要素を順番に処理し、表示、判定、集計、またはファイル出力を行います。
+
         For Each item In services
-' =========================
-' 条件分岐ブロック
-' =========================
-' 詳細設定: 事前条件、ファイルやサービスの存在状態、取得値を判定し、該当時と非該当時の処理を分岐します。
             If InStr(1, relation.Dependent, "Name=""" & item.Name & """", vbTextCompare) > 0 Then stateText = item.State
         Next
-' =========================
-' コンソール出力ブロック
-' =========================
-' 詳細設定: 処理結果、警告、取得情報、エラー内容をコンソールへ整形して出力します。文字列連結時は改行やタブを適切に使います。
         WScript.Echo relation.Dependent & vbTab & stateText
         found = True
     End If
 Next
-' =========================
-' 条件分岐ブロック
-' =========================
-' 詳細設定: 事前条件、ファイルやサービスの存在状態、取得値を判定し、該当時と非該当時の処理を分岐します。
 If Not found Then WScript.Echo "No dependent services found."
