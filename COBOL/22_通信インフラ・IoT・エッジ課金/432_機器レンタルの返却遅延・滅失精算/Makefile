@@ -1,0 +1,14 @@
+PROGRAM = SAMPLE_432
+
+.PHONY: all run clean
+
+all: $(PROGRAM)
+
+$(PROGRAM): $(PROGRAM).cbl
+	cobc -x -free -o $(PROGRAM) $(PROGRAM).cbl
+
+run: $(PROGRAM)
+	./$(PROGRAM)
+
+clean:
+	rm -f $(PROGRAM) sample_432_output.dat sample_432_report.dat
