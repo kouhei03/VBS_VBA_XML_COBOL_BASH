@@ -5,6 +5,10 @@
 
 Option Explicit
 
+' =========================
+' 変数宣言ブロック
+' =========================
+' 詳細設定: 処理で使用するオブジェクト、引数、状態値、パス、集計値を実行前に宣言し、スコープと役割を明確にします。
 Dim registry
 Dim checks
 Dim fields
@@ -18,6 +22,10 @@ Dim data
 Dim index
 Dim displayValue
 
+' =========================
+' ローカルWMI接続ブロック
+' =========================
+' 詳細設定: \\.\root\cimv2へ接続して、ローカルWindowsのプロセス、サービス、イベント等の管理情報を読み取ります。
 Set registry = GetObject("winmgmts:{impersonationLevel=impersonate}!\\.\root\default:StdRegProv")
 
 ' Each entry is hive|key|value|DWORD-or-STRING. Only selected policy state is reported.
@@ -61,10 +69,22 @@ For index = 0 To UBound(checks)
         Case "HKCU": hive = &H80000001
         Case "HKLM": hive = &H80000002
         Case Else
+' =========================
+' コンソール出力ブロック
+' =========================
+' 詳細設定: 処理結果、警告、取得値、エラー内容をコンソールへ整形して出力し、表示形式と改行を統一します。
             WScript.Echo "Internal error: unsupported hive " & hiveName
+' =========================
+' 終了処理ブロック
+' =========================
+' 詳細設定: 正常終了または検証失敗時の終了コードを設定し、呼び出し元へ処理結果を伝えてスクリプトを停止します。
             WScript.Quit 1
     End Select
 
+' =========================
+' 条件分岐ブロック
+' =========================
+' 詳細設定: 実行条件、存在状態、取得値、エラー値を判定し、該当時と非該当時の処理を分けます。
     If dataType = "KEY" Then
         ' 処理解説: 指定キーの直下のサブキーを列挙します。再帰的な走査ではありません。
         result = registry.EnumKey(hive, subKey, data)
@@ -76,14 +96,30 @@ For index = 0 To UBound(checks)
     End If
 
     displayValue = "unavailable (WMI return code " & result & ")"
+' =========================
+' 条件分岐ブロック
+' =========================
+' 詳細設定: 実行条件、存在状態、取得値、エラー値を判定し、該当時と非該当時の処理を分けます。
     If result = 0 Then
+' =========================
+' 条件分岐ブロック
+' =========================
+' 詳細設定: 実行条件、存在状態、取得値、エラー値を判定し、該当時と非該当時の処理を分けます。
         If dataType = "KEY" Then
+' =========================
+' 条件分岐ブロック
+' =========================
+' 詳細設定: 実行条件、存在状態、取得値、エラー値を判定し、該当時と非該当時の処理を分けます。
             If IsArray(data) Then
                 displayValue = "configured entries=" & (UBound(data) + 1)
             Else
                 displayValue = "configured entries=0"
             End If
         ElseIf dataType = "STRING" Then
+' =========================
+' 条件分岐ブロック
+' =========================
+' 詳細設定: 実行条件、存在状態、取得値、エラー値を判定し、該当時と非該当時の処理を分けます。
             If Len(CStr(data)) = 0 Then
                 displayValue = "present (value omitted)"
             Else
@@ -96,7 +132,15 @@ For index = 0 To UBound(checks)
         displayValue = "not configured"
     End If
 
+' =========================
+' コンソール出力ブロック
+' =========================
+' 詳細設定: 処理結果、警告、取得値、エラー内容をコンソールへ整形して出力し、表示形式と改行を統一します。
     WScript.Echo hiveName & "\" & subKey & "\" & valueName & " = " & displayValue
 Next
 
+' =========================
+' コンソール出力ブロック
+' =========================
+' 詳細設定: 処理結果、警告、取得値、エラー内容をコンソールへ整形して出力し、表示形式と改行を統一します。
 WScript.Echo "Audit only: policy values were not changed."

@@ -5,19 +5,43 @@
 
 Option Explicit
 
+' =========================
+' 変数宣言ブロック
+' =========================
+' 詳細設定: 処理で使用するオブジェクト、引数、状態値、パス、集計値を実行前に宣言し、スコープと役割を明確にします。
 Dim service
 Dim processes
 Dim process
 Dim count
 Dim bytes
+' =========================
+' ローカルWMI接続ブロック
+' =========================
+' 詳細設定: \\.\root\cimv2へ接続して、ローカルWindowsのプロセス、サービス、イベント等の管理情報を読み取ります。
 Set service = GetObject("winmgmts:\\.\root\cimv2")
 ' 処理解説: WMIの Win32_Process を照会し、ProcessId,WorkingSetSize を取得します。
 Set processes = service.ExecQuery("SELECT ProcessId,WorkingSetSize FROM Win32_Process")
 count = 0
 bytes = CDbl(0)
+' =========================
+' コレクション反復ブロック
+' =========================
+' 詳細設定: 取得したコレクションの各要素を順番に処理し、表示、判定、集計、または出力を行います。
 For Each process In processes
     count = count + 1
+' =========================
+' 条件分岐ブロック
+' =========================
+' 詳細設定: 実行条件、存在状態、取得値、エラー値を判定し、該当時と非該当時の処理を分けます。
     If Not IsNull(process.WorkingSetSize) Then bytes = bytes + CDbl(process.WorkingSetSize)
 Next
+' =========================
+' コンソール出力ブロック
+' =========================
+' 詳細設定: 処理結果、警告、取得値、エラー内容をコンソールへ整形して出力し、表示形式と改行を統一します。
 WScript.Echo "Process count=" & count
+' =========================
+' コンソール出力ブロック
+' =========================
+' 詳細設定: 処理結果、警告、取得値、エラー内容をコンソールへ整形して出力し、表示形式と改行を統一します。
 WScript.Echo "Total working set bytes=" & FormatNumber(bytes,0)
