@@ -5,22 +5,29 @@
 ' 実行結果: 対象プロセスの名前、PID、SessionIdを表示します。
 
 Option Explicit
-Dim service, processName, validator, records, process, fieldName, value
-' [処理解説] 必要な引数の数が合わない場合、使い方を表示して終了します。
+
+Dim service
+Dim processName
+Dim validator
+Dim records
+Dim process
+Dim fieldName
+Dim value
+' 処理解説: 必要な引数の数が合わない場合、使い方を表示して終了します。
 If WScript.Arguments.Count <> 1 Then
     WScript.Echo "Usage: cscript //nologo 076_ProcessSessionId.vbs <process.exe>"
     WScript.Quit 2
 End If
 processName = WScript.Arguments(0)
 Set validator = New RegExp
-' [処理解説] 引数に許可する文字を限定して名前を検証します。
+' 処理解説: 引数に許可する文字を限定して名前を検証します。
 validator.Pattern = "^[A-Za-z0-9_.-]+$"
 If Not validator.Test(processName) Then
     WScript.Echo "Use a simple executable name such as notepad.exe."
     WScript.Quit 2
 End If
 Set service = GetObject("winmgmts:\\.\root\cimv2")
-' [処理解説] WMIの Win32_Process を照会し、Name, ProcessId, SessionId を取得します。
+' 処理解説: WMIの Win32_Process を照会し、Name, ProcessId, SessionId を取得します。
 Set records = service.ExecQuery("SELECT Name, ProcessId, SessionId FROM Win32_Process WHERE Name = '" & processName & "'")
 If records.Count = 0 Then
     WScript.Echo "Process not found: " & processName

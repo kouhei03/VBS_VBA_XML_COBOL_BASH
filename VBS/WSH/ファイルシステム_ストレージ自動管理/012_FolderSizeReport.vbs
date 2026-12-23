@@ -1,9 +1,14 @@
-' 概要: 指定フォルダー以下のファイル数と合計サイズを表示します。
+' ファイル概要: 指定フォルダー以下のファイル数と合計サイズを表示します。
 ' 実行方法: Usage: cscript //nologo 012_FolderSizeReport.vbs <folder> [threshold-bytes]
-' 処理結果: 再帰的なファイル数・合計サイズ集計と任意の閾値警告。処理結果や状態はコンソールに表示されます。
-' コード解説: FileSystemObjectで対象パスを確認し、ファイルやフォルダーを処理します。
+' 実行結果: 再帰的なファイル数・合計サイズ集計と任意の閾値警告。処理結果や状態はコンソールに表示されます。
+' 処理解説: FileSystemObjectで対象パスを確認し、ファイルやフォルダーを処理します。
 Option Explicit
-Dim fso, root, fileCount, totalBytes, threshold
+
+Dim fso
+Dim root
+Dim fileCount
+Dim totalBytes
+Dim threshold
 ' 引数の数を検証し、誤った呼び出しではUsageを表示して終了します。
 If WScript.Arguments.Count < 1 Or WScript.Arguments.Count > 2 Then
     WScript.Echo "Usage: cscript //nologo 012_FolderSizeReport.vbs <folder> [threshold-bytes]"
@@ -27,8 +32,9 @@ If threshold >= 0 And totalBytes > threshold Then
     WScript.Quit 1
 End If
 Sub ScanFolder(folder)
-    Dim file, child
-    ' 主処理: 対象の一覧を1件ずつ確認します。
+    Dim file
+    Dim child
+    ' 処理: 対象の一覧を1件ずつ確認します。
     For Each file In folder.Files
         fileCount = fileCount + 1
         totalBytes = totalBytes + CDbl(file.Size)

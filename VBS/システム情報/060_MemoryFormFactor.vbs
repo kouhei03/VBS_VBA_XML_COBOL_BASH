@@ -4,9 +4,13 @@
 ' 実行結果: メモリフォームファクター処理の結果やエラーをコンソールに表示します。
 
 Option Explicit
-Dim service, modules, module, formName
+
+Dim service
+Dim modules
+Dim module
+Dim formName
 Set service = GetObject("winmgmts:\\.\root\cimv2")
-' [処理解説] WMIの Win32_PhysicalMemory を照会し、DeviceLocator, FormFactor を取得します。
+' 処理解説: WMIの Win32_PhysicalMemory を照会し、DeviceLocator, FormFactor を取得します。
 Set modules = service.ExecQuery("SELECT DeviceLocator, FormFactor FROM Win32_PhysicalMemory")
 For Each module In modules
     Select Case module.FormFactor

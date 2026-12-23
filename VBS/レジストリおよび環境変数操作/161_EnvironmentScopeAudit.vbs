@@ -5,9 +5,26 @@
 
 Option Explicit
 
-Dim shell, fso, scopeName, environment, entry, separator, variableName
-Dim variableValue, pathValue, pathItems, item, normalized, seen, missingCount
-Dim duplicateCount, pathCount, totalCount, scopeIndex, currentScope, scopeMaps(2)
+Dim shell
+Dim fso
+Dim scopeName
+Dim environment
+Dim entry
+Dim separator
+Dim variableName
+Dim variableValue
+Dim pathValue
+Dim pathItems
+Dim item
+Dim normalized
+Dim seen
+Dim missingCount
+Dim duplicateCount
+Dim pathCount
+Dim totalCount
+Dim scopeIndex
+Dim currentScope
+Dim scopeMaps(2)
 
 Set shell = CreateObject("WScript.Shell")
 Set fso = CreateObject("Scripting.FileSystemObject")
@@ -20,7 +37,7 @@ For Each scopeName In Array("PROCESS", "USER", "SYSTEM")
         Case "SYSTEM": scopeIndex = 2
     End Select
     Set currentScope = CreateObject("Scripting.Dictionary")
-    ' [処理解説] 辞書のキーは大文字・小文字を区別せず照合します。
+    ' 処理解説: 辞書のキーは大文字・小文字を区別せず照合します。
     currentScope.CompareMode = vbTextCompare
     Set scopeMaps(scopeIndex) = currentScope
     totalCount = 0

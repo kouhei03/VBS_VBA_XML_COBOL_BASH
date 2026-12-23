@@ -5,9 +5,13 @@
 
 ' 無効状態のサービスを列挙し、復旧検討用の情報を表示します。設定は変更しません。
 Option Explicit
-Dim service, services, item, count
+
+Dim service
+Dim services
+Dim item
+Dim count
 Set service = GetObject("winmgmts:\\.\root\cimv2")
-' [処理解説] WMIの Win32_Service を照会し、Name, DisplayName, State, StartMode を取得します。
+' 処理解説: WMIの Win32_Service を照会し、Name, DisplayName, State, StartMode を取得します。
 Set services = service.ExecQuery("SELECT Name, DisplayName, State, StartMode FROM Win32_Service WHERE StartMode='Disabled'")
 count = 0
 For Each item In services

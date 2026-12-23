@@ -6,8 +6,13 @@
 
 Option Explicit
 
-Dim hours, dateFilter, service, events, eventItem, count
-' [処理解説] 必要な引数の数が合わない場合、使い方を表示して終了します。
+Dim hours
+Dim dateFilter
+Dim service
+Dim events
+Dim eventItem
+Dim count
+' 処理解説: 必要な引数の数が合わない場合、使い方を表示して終了します。
 If WScript.Arguments.Count <> 1 Then
     WScript.Echo "Usage: cscript //nologo 154_FailedLogonTrend.vbs <hours 1-168>"
     WScript.Quit 2
@@ -17,10 +22,10 @@ If Not ParseHours(WScript.Arguments(0), hours) Then
     WScript.Quit 2
 End If
 Set dateFilter = CreateObject("WbemScripting.SWbemDateTime")
-' [処理解説] 指定した期間の開始時刻をWMIの日時形式に変換して照会条件に使用します。
+' 処理解説: 指定した期間の開始時刻をWMIの日時形式に変換して照会条件に使用します。
 dateFilter.SetVarDate DateAdd("h", -hours, Now), True
 Set service = GetObject("winmgmts:\\.\root\cimv2")
-' [処理解説] WMIの Win32_NTLogEvent を照会し、EventCode を取得します。
+' 処理解説: WMIの Win32_NTLogEvent を照会し、EventCode を取得します。
 Set events = service.ExecQuery( _
     "SELECT EventCode FROM Win32_NTLogEvent WHERE Logfile='Security' " & _
     "AND EventCode=4625 AND TimeGenerated >= '" & dateFilter.Value & "'")
@@ -31,9 +36,10 @@ Next
 WScript.Echo "Failed logon count (Event ID 4625): " & count
 WScript.Echo "Account names, addresses, and event messages were not collected."
 
-' [処理解説] 数字以外の入力を除外してから整数へ変換し、指定範囲に収まるか判定します。
+' 処理解説: 数字以外の入力を除外してから整数へ変換し、指定範囲に収まるか判定します。
 Function ParseHours(text, value)
-    Dim i, character
+    Dim i
+    Dim character
     ParseHours = False
     If Len(text) = 0 Or Len(text) > 3 Then Exit Function
     For i = 1 To Len(text)

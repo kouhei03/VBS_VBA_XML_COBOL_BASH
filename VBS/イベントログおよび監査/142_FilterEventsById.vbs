@@ -6,8 +6,15 @@
 
 Option Explicit
 
-Dim logName, eventId, hours, service, events, eventItem, dateFilter, count
-' [処理解説] 必要な引数の数が合わない場合、使い方を表示して終了します。
+Dim logName
+Dim eventId
+Dim hours
+Dim service
+Dim events
+Dim eventItem
+Dim dateFilter
+Dim count
+' 処理解説: 必要な引数の数が合わない場合、使い方を表示して終了します。
 If WScript.Arguments.Count <> 3 Then
     WScript.Echo "Usage: cscript //nologo 142_FilterEventsById.vbs <System|Application|Security> <event-id> <hours 1-168>"
     WScript.Quit 2
@@ -27,10 +34,10 @@ If Not ParseInteger(WScript.Arguments(2), 1, 168, hours) Then
 End If
 
 Set dateFilter = CreateObject("WbemScripting.SWbemDateTime")
-' [処理解説] 指定した期間の開始時刻をWMIの日時形式に変換して照会条件に使用します。
+' 処理解説: 指定した期間の開始時刻をWMIの日時形式に変換して照会条件に使用します。
 dateFilter.SetVarDate DateAdd("h", -hours, Now), True
 Set service = GetObject("winmgmts:\\.\root\cimv2")
-' [処理解説] WMIの Win32_NTLogEvent を照会し、EventCode, SourceName, TimeGenerated, RecordNumber を取得します。
+' 処理解説: WMIの Win32_NTLogEvent を照会し、EventCode, SourceName, TimeGenerated, RecordNumber を取得します。
 Set events = service.ExecQuery( _
     "SELECT EventCode, SourceName, TimeGenerated, RecordNumber FROM Win32_NTLogEvent " & _
     "WHERE Logfile='" & logName & "' AND EventCode=" & eventId & _
@@ -49,9 +56,10 @@ Function IsAllowedLog(name)
         StrComp(name, "Security", vbTextCompare) = 0)
 End Function
 
-' [処理解説] 数字以外の入力を除外してから整数へ変換し、指定範囲に収まるか判定します。
+' 処理解説: 数字以外の入力を除外してから整数へ変換し、指定範囲に収まるか判定します。
 Function ParseInteger(text, minimum, maximum, value)
-    Dim i, character
+    Dim i
+    Dim character
     ParseInteger = False
     If Len(text) = 0 Or Len(text) > 5 Then Exit Function
     For i = 1 To Len(text)

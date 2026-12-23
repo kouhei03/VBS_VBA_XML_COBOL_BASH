@@ -1,10 +1,18 @@
-' 概要: 指定ファイルを指定先へ最大3回コピーします。既存宛先は上書きしません。
+' ファイル概要: 指定ファイルを指定先へ最大3回コピーします。既存宛先は上書きしません。
 ' 実行方法: Usage: cscript //nologo 040_RetryNetworkCopy.vbs <source-file> <destination-file> [APPLY]
-' 処理結果: 指定先へのコピー再試行。処理結果や状態はコンソールに表示されます。
-' コード解説: FileSystemObjectで対象パスを確認し、ファイルやフォルダーを処理します。
+' 実行結果: 指定先へのコピー再試行。処理結果や状態はコンソールに表示されます。
+' 処理解説: FileSystemObjectで対象パスを確認し、ファイルやフォルダーを処理します。
 ' 補足: APPLY指定時のみ実行し、宛先はユーザーが指定したUNCまたはローカルパスです。
 Option Explicit
-Dim fso, source, destination, tempPath, mode, attempt, copied, lastError
+
+Dim fso
+Dim source
+Dim destination
+Dim tempPath
+Dim mode
+Dim attempt
+Dim copied
+Dim lastError
 ' 引数の数を検証し、誤った呼び出しではUsageを表示して終了します。
 If WScript.Arguments.Count < 2 Or WScript.Arguments.Count > 3 Then
     WScript.Echo "Usage: cscript //nologo 040_RetryNetworkCopy.vbs <source-file> <destination-file> [APPLY]"
@@ -45,7 +53,7 @@ For attempt = 1 To 3
         End If
     End If
     If Err.Number <> 0 Then lastError = Err.Description
-    ' 主処理: 条件に一致した対象を削除します。
+    ' 処理: 条件に一致した対象を削除します。
     If fso.FileExists(tempPath) Then fso.DeleteFile tempPath, True
     If copied Then
         On Error GoTo 0

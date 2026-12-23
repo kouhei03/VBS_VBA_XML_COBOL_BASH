@@ -4,9 +4,14 @@
 ' 実行結果: メモリエラー訂正情報処理の結果やエラーをコンソールに表示します。
 
 Option Explicit
-Dim service, modules, module, dataWidth, totalWidth
+
+Dim service
+Dim modules
+Dim module
+Dim dataWidth
+Dim totalWidth
 Set service = GetObject("winmgmts:\\.\root\cimv2")
-' [処理解説] WMIの Win32_PhysicalMemory を照会し、DeviceLocator, DataWidth, TotalWidth を取得します。
+' 処理解説: WMIの Win32_PhysicalMemory を照会し、DeviceLocator, DataWidth, TotalWidth を取得します。
 Set modules = service.ExecQuery("SELECT DeviceLocator, DataWidth, TotalWidth FROM Win32_PhysicalMemory")
 If modules.Count = 0 Then
     WScript.Echo "No physical memory modules reported."

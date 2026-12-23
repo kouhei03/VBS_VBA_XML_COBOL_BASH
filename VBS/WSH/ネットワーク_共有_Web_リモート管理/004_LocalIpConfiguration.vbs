@@ -1,11 +1,19 @@
-' 概要: ローカルの有効なネットワークインターフェースのIPv4設定を表示します。
+' ファイル概要: ローカルの有効なネットワークインターフェースのIPv4設定を表示します。
 ' 実行方法: cscript //nologo 004_LocalIpConfiguration.vbs
-' 処理結果: ローカルIP・サブネット・ゲートウェイ表示。処理結果や状態はコンソールに表示されます。
-' コード解説: WMIの照会結果を列挙し、条件に一致する情報を処理します。
+' 実行結果: ローカルIP・サブネット・ゲートウェイ表示。処理結果や状態はコンソールに表示されます。
+' 処理解説: WMIの照会結果を列挙し、条件に一致する情報を処理します。
 Option Explicit
-Dim service, adapters, adapter, addresses, masks, gateways, i, gatewayText
+
+Dim service
+Dim adapters
+Dim adapter
+Dim addresses
+Dim masks
+Dim gateways
+Dim i
+Dim gatewayText
 Set service = GetObject("winmgmts:\\.\root\cimv2")
-' 主処理: WMIの照会結果を処理します。
+' 処理: WMIの照会結果を処理します。
 Set adapters = service.ExecQuery("SELECT Description, IPAddress, IPSubnet, DefaultIPGateway, MACAddress FROM Win32_NetworkAdapterConfiguration WHERE IPEnabled=True")
 For Each adapter In adapters
     addresses = SafeArrayText(adapter.IPAddress)
@@ -17,7 +25,8 @@ For Each adapter In adapters
     WScript.Echo "Gateway=" & gateways
 Next
 Function SafeArrayText(values)
-    Dim item, result
+    Dim item
+    Dim result
     result = ""
     If IsNull(values) Then
         SafeArrayText = "(none)"

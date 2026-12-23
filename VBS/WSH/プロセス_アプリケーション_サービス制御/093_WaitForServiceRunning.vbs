@@ -1,9 +1,15 @@
-' 概要: サービスがRunningになるまで最大60秒ポーリングします（サービス制御なし）。
+' ファイル概要: サービスがRunningになるまで最大60秒ポーリングします（サービス制御なし）。
 ' 実行方法: Usage: cscript //nologo 093_WaitForServiceRunning.vbs <service-name>
-' 処理結果: サービスがRunningになるまで最大60秒待機。処理結果や状態はコンソールに表示されます。
-' コード解説: WMIの照会結果を列挙し、条件に一致する情報を処理します。
+' 実行結果: サービスがRunningになるまで最大60秒待機。処理結果や状態はコンソールに表示されます。
+' 処理解説: WMIの照会結果を列挙し、条件に一致する情報を処理します。
 Option Explicit
-Dim name, re, service, deadline, records, item
+
+Dim name
+Dim re
+Dim service
+Dim deadline
+Dim records
+Dim item
 ' 引数の数を検証し、誤った呼び出しではUsageを表示して終了します。
 If WScript.Arguments.Count <> 1 Then
     WScript.Echo "Usage: cscript //nologo 093_WaitForServiceRunning.vbs <service-name>"
@@ -16,7 +22,7 @@ If Not re.Test(name) Then WScript.Quit 2
 Set service = GetObject("winmgmts:\\.\root\cimv2")
 deadline = DateAdd("s", 60, Now)
 Do While Now < deadline
-    ' 主処理: WMIに問い合わせて対象情報を取得します。
+    ' 処理: WMIに問い合わせて対象情報を取得します。
     Set records = service.ExecQuery("SELECT State FROM Win32_Service WHERE Name='" & name & "'")
     If records.Count = 0 Then WScript.Echo "Service not found: " & name: WScript.Quit 1
     For Each item In records

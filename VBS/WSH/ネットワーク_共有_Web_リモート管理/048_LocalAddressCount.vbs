@@ -1,11 +1,16 @@
-' 概要: ローカルNICに割り当てられているIPv4アドレス数を集計します（ネットワーク走査なし）。
+' ファイル概要: ローカルNICに割り当てられているIPv4アドレス数を集計します（ネットワーク走査なし）。
 ' 実行方法: cscript //nologo 048_LocalAddressCount.vbs
-' 処理結果: ローカルNICのIPv4アドレス数集計（ホスト走査なし）。処理結果や状態はコンソールに表示されます。
-' コード解説: WMIの照会結果を列挙し、条件に一致する情報を処理します。
+' 実行結果: ローカルNICのIPv4アドレス数集計（ホスト走査なし）。処理結果や状態はコンソールに表示されます。
+' 処理解説: WMIの照会結果を列挙し、条件に一致する情報を処理します。
 Option Explicit
-Dim service, adapters, adapter, address, count
+
+Dim service
+Dim adapters
+Dim adapter
+Dim address
+Dim count
 Set service = GetObject("winmgmts:\\.\root\cimv2")
-' 主処理: WMIの照会結果を処理します。
+' 処理: WMIの照会結果を処理します。
 Set adapters = service.ExecQuery("SELECT Description, IPAddress FROM Win32_NetworkAdapterConfiguration WHERE IPEnabled=True")
 count = 0
 For Each adapter In adapters

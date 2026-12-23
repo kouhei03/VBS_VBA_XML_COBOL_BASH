@@ -5,7 +5,15 @@
 ' 実行結果: TEMP古いファイルの削除プレビューのみ処理の結果やエラーをコンソールに表示します。
 
 Option Explicit
-Dim fso, shell, tempPath, folder, file, ageDays, cutoff, found
+
+Dim fso
+Dim shell
+Dim tempPath
+Dim folder
+Dim file
+Dim ageDays
+Dim cutoff
+Dim found
 If WScript.Arguments.Count > 1 Then WScript.Echo "Usage: cscript //nologo 089_TempCleanupPreview.vbs [age-days]": WScript.Quit 2
 ageDays = 30
 If WScript.Arguments.Count = 1 Then
@@ -17,7 +25,7 @@ Set fso = CreateObject("Scripting.FileSystemObject")
 Set shell = CreateObject("WScript.Shell")
 tempPath = shell.ExpandEnvironmentStrings("%TEMP%")
 Set folder = fso.GetFolder(tempPath)
-' [処理解説] 指定日数より古いTEMP直下のファイルを候補として表示し、削除はしません。
+' 処理解説: 指定日数より古いTEMP直下のファイルを候補として表示し、削除はしません。
 cutoff = DateAdd("d", -ageDays, Now)
 found = False
 For Each file In folder.Files

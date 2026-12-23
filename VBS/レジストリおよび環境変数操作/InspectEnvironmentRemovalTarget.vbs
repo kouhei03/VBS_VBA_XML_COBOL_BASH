@@ -5,8 +5,14 @@
 ' 実行結果: ユーザー環境変数の存在を確認する（削除なし）処理の結果やエラーをコンソールに表示します。
 
 Option Explicit
-Dim shell, environment, variableName, entry, separator, found
-' [処理解説] 必要な引数の数が合わない場合、使い方を表示して終了します。
+
+Dim shell
+Dim environment
+Dim variableName
+Dim entry
+Dim separator
+Dim found
+' 処理解説: 必要な引数の数が合わない場合、使い方を表示して終了します。
 If WScript.Arguments.Count <> 1 Then
     WScript.Echo "Usage: cscript //nologo InspectEnvironmentRemovalTarget.vbs <variable-name>"
     WScript.Quit 2

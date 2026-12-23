@@ -6,9 +6,14 @@
 
 Option Explicit
 
-Dim logName, hours, timeFilter, service, events, eventItem
+Dim logName
+Dim hours
+Dim timeFilter
+Dim service
+Dim events
+Dim eventItem
 
-' [処理解説] 必要な引数の数が合わない場合、使い方を表示して終了します。
+' 処理解説: 必要な引数の数が合わない場合、使い方を表示して終了します。
 If WScript.Arguments.Count <> 2 Then
     WScript.Echo "Usage: cscript //nologo GetRecentEvents.vbs <System|Application|Security> <hours 1-168>"
     WScript.Quit 2
@@ -24,10 +29,10 @@ If Not ParseHours(WScript.Arguments(1), hours) Then
 End If
 
 Set timeFilter = CreateObject("WbemScripting.SWbemDateTime")
-' [処理解説] 指定した期間の開始時刻をWMIの日時形式に変換して照会条件に使用します。
+' 処理解説: 指定した期間の開始時刻をWMIの日時形式に変換して照会条件に使用します。
 timeFilter.SetVarDate DateAdd("h", -hours, Now), True
 Set service = GetObject("winmgmts:\\.\root\cimv2")
-' [処理解説] WMIの Win32_NTLogEvent を照会し、EventCode, SourceName, TimeGenerated, RecordNumber を取得します。
+' 処理解説: WMIの Win32_NTLogEvent を照会し、EventCode, SourceName, TimeGenerated, RecordNumber を取得します。
 Set events = service.ExecQuery( _
     "SELECT EventCode, SourceName, TimeGenerated, RecordNumber FROM " & _
     "Win32_NTLogEvent WHERE Logfile='" & logName & _
@@ -46,9 +51,10 @@ Function IsAllowedLog(name)
         StrComp(name, "Security", vbTextCompare) = 0)
 End Function
 
-' [処理解説] 数字以外の入力を除外してから整数へ変換し、指定範囲に収まるか判定します。
+' 処理解説: 数字以外の入力を除外してから整数へ変換し、指定範囲に収まるか判定します。
 Function ParseHours(text, value)
-    Dim i, ch
+    Dim i
+    Dim ch
     ParseHours = False
     If Len(text) = 0 Or Len(text) > 3 Then Exit Function
     For i = 1 To Len(text)

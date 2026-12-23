@@ -1,16 +1,26 @@
-' 概要: BOMを優先判定してテキストをUTF-8へ変換します。BOMなしはsource-charset指定が必要です。
+' ファイル概要: BOMを優先判定してテキストをUTF-8へ変換します。BOMなしはsource-charset指定が必要です。
 ' 実行方法: Usage: cscript //nologo 024_ConvertTextEncoding.vbs <input> <new-output> [source-charset]
-' 処理結果: BOM判定または指定文字コードからUTF-8へ変換。処理結果や状態はコンソールに表示されます。
-' コード解説: ADODB.Streamでデータを読み書きし、指定形式の結果を扱います。
+' 実行結果: BOM判定または指定文字コードからUTF-8へ変換。処理結果や状態はコンソールに表示されます。
+' 処理解説: ADODB.Streamでデータを読み書きし、指定形式の結果を扱います。
 Option Explicit
-Dim fso, inputPath, outputPath, fallbackCharset, binary, prefix, sourceCharset, textStream, output, content
+
+Dim fso
+Dim inputPath
+Dim outputPath
+Dim fallbackCharset
+Dim binary
+Dim prefix
+Dim sourceCharset
+Dim textStream
+Dim output
+Dim content
 ' 引数の数を検証し、誤った呼び出しではUsageを表示して終了します。
 If WScript.Arguments.Count < 2 Or WScript.Arguments.Count > 3 Then
     WScript.Echo "Usage: cscript //nologo 024_ConvertTextEncoding.vbs <input> <new-output> [source-charset]"
     WScript.Echo "BOMなしの例: ... input.txt output.txt Shift_JIS"
     WScript.Quit 2
 End If
-' 主処理: BOM判定または指定文字コードからUTF-8へ変換。
+' 処理: BOM判定または指定文字コードからUTF-8へ変換。
 Set fso = CreateObject("Scripting.FileSystemObject")
 inputPath = fso.GetAbsolutePathName(WScript.Arguments(0))
 outputPath = fso.GetAbsolutePathName(WScript.Arguments(1))

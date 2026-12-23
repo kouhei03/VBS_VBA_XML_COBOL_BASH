@@ -1,11 +1,17 @@
-' 概要: USBSTOR配下のデバイスキー件数だけを数えます。デバイス識別子は表示しません。
+' ファイル概要: USBSTOR配下のデバイスキー件数だけを数えます。デバイス識別子は表示しません。
 ' 実行方法: cscript //nologo 191_UsbStorageHistoryCount.vbs
-' 処理結果: USBSTOR履歴キー件数（識別子非表示）。処理結果や状態はコンソールに表示されます。
-' コード解説: Windowsの状態または固定データを確認し、結果を表示します。
+' 実行結果: USBSTOR履歴キー件数（識別子非表示）。処理結果や状態はコンソールに表示されます。
+' 処理解説: Windowsの状態または固定データを確認し、結果を表示します。
 Option Explicit
+
 Const HKEY_LOCAL_MACHINE = &H80000002
-Dim registry, result, inputParams, outputParams, names, count
-' 主処理: USBSTOR履歴キー件数（識別子非表示）。
+Dim registry
+Dim result
+Dim inputParams
+Dim outputParams
+Dim names
+Dim count
+' 処理: USBSTOR履歴キー件数（識別子非表示）。
 Set registry = GetObject("winmgmts:\\.\root\default:StdRegProv")
 Set inputParams = registry.Methods_("EnumKey").InParameters.SpawnInstance_()
 inputParams.hDefKey = HKEY_LOCAL_MACHINE

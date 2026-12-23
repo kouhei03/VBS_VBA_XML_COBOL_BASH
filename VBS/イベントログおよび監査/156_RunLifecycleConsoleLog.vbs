@@ -5,7 +5,8 @@
 
 Option Explicit
 
-Dim startedAt, endedAt
+Dim startedAt
+Dim endedAt
 startedAt = Now
 WScript.Echo "Script started: " & CStr(startedAt)
 

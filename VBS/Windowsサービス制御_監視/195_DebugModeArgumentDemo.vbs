@@ -6,9 +6,11 @@
 
 ' /verbose引数の解釈例です。サービス構成や状態は変更しません。
 Option Explicit
-Dim debugMode, argument
+
+Dim debugMode
+Dim argument
  debugMode = False
-' [処理解説] /verboseの有無を大文字・小文字を区別せずに確認します。
+' 処理解説: /verboseの有無を大文字・小文字を区別せずに確認します。
 For Each argument In WScript.Arguments
     If LCase(argument) = "/verbose" Then debugMode = True
 Next

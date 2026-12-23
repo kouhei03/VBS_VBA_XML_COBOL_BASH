@@ -4,9 +4,13 @@
 ' 実行結果: VPNアダプター状態照会のみ処理の結果やエラーをコンソールに表示します。
 
 Option Explicit
-Dim service, adapters, adapter, label
+
+Dim service
+Dim adapters
+Dim adapter
+Dim label
 Set service = GetObject("winmgmts:\\.\root\cimv2")
-' [処理解説] WMIの Win32_NetworkAdapter を照会し、Name,NetConnectionStatus,NetEnabled,PhysicalAdapter を取得します。
+' 処理解説: WMIの Win32_NetworkAdapter を照会し、Name,NetConnectionStatus,NetEnabled,PhysicalAdapter を取得します。
 Set adapters = service.ExecQuery("SELECT Name,NetConnectionStatus,NetEnabled,PhysicalAdapter FROM Win32_NetworkAdapter")
 For Each adapter In adapters
     label = LCase(CStr(adapter.Name))

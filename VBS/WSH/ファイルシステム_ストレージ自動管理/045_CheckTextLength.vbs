@@ -1,9 +1,14 @@
-' 概要: テキストの文字数を調べ、最小文字数未満ならエラー終了します。
+' ファイル概要: テキストの文字数を調べ、最小文字数未満ならエラー終了します。
 ' 実行方法: Usage: cscript //nologo 045_CheckTextLength.vbs <text-file> <minimum-characters>
-' 処理結果: テキスト文字数と最小値の検証。処理結果や状態はコンソールに表示されます。
-' コード解説: FileSystemObjectで対象パスを確認し、ファイルやフォルダーを処理します。
+' 実行結果: テキスト文字数と最小値の検証。処理結果や状態はコンソールに表示されます。
+' 処理解説: FileSystemObjectで対象パスを確認し、ファイルやフォルダーを処理します。
 Option Explicit
-Dim fso, path, minimum, file, content
+
+Dim fso
+Dim path
+Dim minimum
+Dim file
+Dim content
 ' 引数の数を検証し、誤った呼び出しではUsageを表示して終了します。
 If WScript.Arguments.Count <> 2 Then
     WScript.Echo "Usage: cscript //nologo 045_CheckTextLength.vbs <text-file> <minimum-characters>"
@@ -17,7 +22,7 @@ Set fso = CreateObject("Scripting.FileSystemObject")
 path = fso.GetAbsolutePathName(WScript.Arguments(0))
 If Not fso.FileExists(path) Or CDbl(WScript.Arguments(1)) < 0 Or CDbl(WScript.Arguments(1)) > 2147483647 Then WScript.Quit 2
 minimum = CLng(WScript.Arguments(1))
-' 主処理: 入力ファイルを開きます。
+' 処理: 入力ファイルを開きます。
 Set file = fso.OpenTextFile(path, 1, False, -2)
 content = file.ReadAll
 file.Close

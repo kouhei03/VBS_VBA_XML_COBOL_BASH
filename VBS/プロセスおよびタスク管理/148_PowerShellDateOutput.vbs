@@ -4,9 +4,12 @@
 ' 実行結果: 固定PowerShell照会例処理の結果やエラーをコンソールに表示します。
 
 Option Explicit
-Dim shell, process, line
+
+Dim shell
+Dim process
+Dim line
 Set shell=CreateObject("WScript.Shell")
-' [処理解説] 外部プロセスを起動し、出力ストリームと終了コードを取得できるオブジェクトを受け取ります。
+' 処理解説: 外部プロセスを起動し、出力ストリームと終了コードを取得できるオブジェクトを受け取ります。
 Set process=shell.Exec("powershell.exe -NoProfile -NonInteractive -Command Get-Date -Format o")
 Do While Not process.StdOut.AtEndOfStream
     line=process.StdOut.ReadLine

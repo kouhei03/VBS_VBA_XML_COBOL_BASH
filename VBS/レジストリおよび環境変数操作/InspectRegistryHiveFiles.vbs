@@ -4,11 +4,17 @@
 ' 実行結果: 標準ハイブファイルのメタデータを確認する（ロード・修復なし）処理の結果やエラーをコンソールに表示します。
 
 Option Explicit
-Dim fso, shell, root, hiveName, filePath, file
+
+Dim fso
+Dim shell
+Dim root
+Dim hiveName
+Dim filePath
+Dim file
 Set fso = CreateObject("Scripting.FileSystemObject")
 Set shell = CreateObject("WScript.Shell")
 root = shell.ExpandEnvironmentStrings("%SystemRoot%") & "\System32\Config"
-' [処理解説] 標準ハイブのファイル情報を列挙します。ファイル情報だけではハイブの整合性を判定できません。
+' 処理解説: 標準ハイブのファイル情報を列挙します。ファイル情報だけではハイブの整合性を判定できません。
 For Each hiveName In Array("SYSTEM", "SOFTWARE", "SAM", "SECURITY", "DEFAULT")
     filePath = root & "\" & hiveName
     If fso.FileExists(filePath) Then

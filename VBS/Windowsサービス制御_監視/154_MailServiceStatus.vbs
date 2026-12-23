@@ -4,9 +4,15 @@
 ' 実行結果: メール関連サービスの状態確認処理の結果やエラーをコンソールに表示します。
 
 Option Explicit
-Dim service, services, item, wantedNames, wantedName, found
+
+Dim service
+Dim services
+Dim item
+Dim wantedNames
+Dim wantedName
+Dim found
 Set service = GetObject("winmgmts:\\.\root\cimv2")
-' [処理解説] WMIの Win32_Service を照会し、Name, DisplayName, State, StartMode, ExitCode を取得します。
+' 処理解説: WMIの Win32_Service を照会し、Name, DisplayName, State, StartMode, ExitCode を取得します。
 Set services = service.ExecQuery("SELECT Name, DisplayName, State, StartMode, ExitCode FROM Win32_Service")
 wantedNames = Array("SMTPSVC", "MSExchangeTransport", "MSExchangeIS")
 For Each wantedName In wantedNames

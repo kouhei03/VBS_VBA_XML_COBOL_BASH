@@ -1,9 +1,16 @@
-' 概要: Edge/Chromeポリシーキーの主要な値が設定されているかだけ確認します。
+' ファイル概要: Edge/Chromeポリシーキーの主要な値が設定されているかだけ確認します。
 ' 実行方法: cscript //nologo 176_BrowserPolicyAudit.vbs
-' 処理結果: Edge/Chromeポリシー設定の有無確認。処理結果や状態はコンソールに表示されます。
-' コード解説: レジストリ値を読み取り、値または読み取りエラーを表示します。
+' 実行結果: Edge/Chromeポリシー設定の有無確認。処理結果や状態はコンソールに表示されます。
+' 処理解説: レジストリ値を読み取り、値または読み取りエラーを表示します。
 Option Explicit
-Dim shell, roots, root, names, name, value, found
+
+Dim shell
+Dim roots
+Dim root
+Dim names
+Dim name
+Dim value
+Dim found
 Set shell = CreateObject("WScript.Shell")
 roots = Array( _
     "HKEY_LOCAL_MACHINE\SOFTWARE\Policies\Microsoft\Edge\", _
@@ -14,7 +21,7 @@ names = Array("HomepageLocation", "RestoreOnStartup", "DefaultSearchProviderEnab
 For Each root In roots
     For Each name In names
         On Error Resume Next
-        ' 主処理: 対象のレジストリ値を読み取ります。
+        ' 処理: 対象のレジストリ値を読み取ります。
         value = shell.RegRead(root & name)
         If Err.Number = 0 Then
             WScript.Echo root & name & "=(configured)"

@@ -6,10 +6,22 @@
 
 Option Explicit
 
-Dim outputPath, fso, service, users, groups, shares, profiles
-Dim item, userCount, disabledCount, groupCount, shareCount, profileCount
-Dim html, report
-' [処理解説] 必要な引数の数が合わない場合、使い方を表示して終了します。
+Dim outputPath
+Dim fso
+Dim service
+Dim users
+Dim groups
+Dim shares
+Dim profiles
+Dim item
+Dim userCount
+Dim disabledCount
+Dim groupCount
+Dim shareCount
+Dim profileCount
+Dim html
+Dim report
+' 処理解説: 必要な引数の数が合わない場合、使い方を表示して終了します。
 If WScript.Arguments.Count <> 1 Then
     WScript.Echo "Usage: cscript //nologo 200_SecurityAuditHtmlReport.vbs <new-local-html-path>"
     WScript.Quit 2
@@ -25,15 +37,15 @@ If fso.FileExists(outputPath) Or fso.FolderExists(outputPath) Then
     WScript.Quit 2
 End If
 Set service = GetObject("winmgmts:\\.\root\cimv2")
-' [処理解説] WMIの Win32_UserAccount を照会し、Disabled を取得します。
+' 処理解説: WMIの Win32_UserAccount を照会し、Disabled を取得します。
 Set users = service.ExecQuery( _
     "SELECT Disabled FROM Win32_UserAccount WHERE LocalAccount=True")
-' [処理解説] WMIの Win32_Group を照会し、Name を取得します。
+' 処理解説: WMIの Win32_Group を照会し、Name を取得します。
 Set groups = service.ExecQuery( _
     "SELECT Name FROM Win32_Group WHERE LocalAccount=True")
-' [処理解説] WMIの Win32_Share を照会し、Name を取得します。
+' 処理解説: WMIの Win32_Share を照会し、Name を取得します。
 Set shares = service.ExecQuery("SELECT Name FROM Win32_Share")
-' [処理解説] WMIの Win32_UserProfile を照会し、SID を取得します。
+' 処理解説: WMIの Win32_UserProfile を照会し、SID を取得します。
 Set profiles = service.ExecQuery( _
     "SELECT SID FROM Win32_UserProfile WHERE Special=False")
 userCount = 0
@@ -65,7 +77,7 @@ html = "<!doctype html><html><head><meta charset=""utf-8"">" & _
     "</li><li>Non-special profiles: " & profileCount & _
     "</li></ul><p>Counts only; no names, paths, credentials, or ACLs included.</p></body></html>"
 On Error Resume Next
-' [処理解説] 上書き引数をFalseにして、新しい出力ファイルのみを作成します。
+' 処理解説: 上書き引数をFalseにして、新しい出力ファイルのみを作成します。
 Set report = fso.CreateTextFile(outputPath, False, True)
 If Err.Number <> 0 Then
     WScript.Echo "Could not create report: " & Err.Description

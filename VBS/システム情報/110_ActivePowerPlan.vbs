@@ -4,9 +4,12 @@
 ' 実行結果: 現在の電源プラン処理の結果やエラーをコンソールに表示します。
 
 Option Explicit
-Dim shell, process, line
+
+Dim shell
+Dim process
+Dim line
 Set shell = CreateObject("WScript.Shell")
-' [処理解説] 外部プロセスを起動し、出力ストリームと終了コードを取得できるオブジェクトを受け取ります。
+' 処理解説: 外部プロセスを起動し、出力ストリームと終了コードを取得できるオブジェクトを受け取ります。
 Set process = shell.Exec("powercfg.exe /getactivescheme")
 Do While Not process.StdOut.AtEndOfStream
     line = process.StdOut.ReadLine

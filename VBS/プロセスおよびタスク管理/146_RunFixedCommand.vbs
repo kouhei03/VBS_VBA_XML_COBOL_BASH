@@ -5,8 +5,12 @@
 ' 実行結果: 固定コマンドの同期/非同期呼び出し例処理の結果やエラーをコンソールに表示します。
 
 Option Explicit
-Dim shell, waitForExit, result, mode
-' [処理解説] 必要な引数の数が合わない場合、使い方を表示して終了します。
+
+Dim shell
+Dim waitForExit
+Dim result
+Dim mode
+' 処理解説: 必要な引数の数が合わない場合、使い方を表示して終了します。
 If WScript.Arguments.Count<>1 Then WScript.Echo "Usage: cscript //nologo 146_RunFixedCommand.vbs <sync|async>": WScript.Quit 2
 mode=LCase(WScript.Arguments(0))
 If mode="sync" Then

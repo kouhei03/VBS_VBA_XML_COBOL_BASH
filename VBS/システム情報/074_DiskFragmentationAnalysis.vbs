@@ -4,7 +4,14 @@
 ' 実行結果: ディスク断片化分析処理の結果やエラーをコンソールに表示します。
 
 Option Explicit
-Dim fso, shell, drives, drive, process, line, found
+
+Dim fso
+Dim shell
+Dim drives
+Dim drive
+Dim process
+Dim line
+Dim found
 Set fso = CreateObject("Scripting.FileSystemObject")
 Set shell = CreateObject("WScript.Shell")
 found = False
@@ -12,7 +19,7 @@ For Each drive In fso.Drives
     If drive.DriveType = 2 And drive.IsReady Then
         found = True
         WScript.Echo "Analysis: " & drive.DriveLetter & ":"
-        ' [処理解説] 外部プロセスを起動し、出力ストリームと終了コードを取得できるオブジェクトを受け取ります。
+        ' 処理解説: 外部プロセスを起動し、出力ストリームと終了コードを取得できるオブジェクトを受け取ります。
         Set process = shell.Exec("defrag.exe " & drive.DriveLetter & ": /A /V")
         Do While Not process.StdOut.AtEndOfStream
             line = process.StdOut.ReadLine

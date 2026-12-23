@@ -5,9 +5,12 @@
 
 Option Explicit
 
-Dim service, services, item, description
+Dim service
+Dim services
+Dim item
+Dim description
 Set service = GetObject("winmgmts:\\.\root\cimv2")
-' [処理解説] WMIの Win32_Service を照会し、Name, DisplayName, Description を取得します。
+' 処理解説: WMIの Win32_Service を照会し、Name, DisplayName, Description を取得します。
 Set services = service.ExecQuery( _
     "SELECT Name, DisplayName, Description FROM Win32_Service")
 

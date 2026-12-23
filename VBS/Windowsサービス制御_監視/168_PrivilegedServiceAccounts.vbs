@@ -5,9 +5,13 @@
 
 ' 組み込みサービスアカウントで実行されるサービス名を照会します。設定変更はしません。
 Option Explicit
-Dim service, services, item, accountName
+
+Dim service
+Dim services
+Dim item
+Dim accountName
 Set service = GetObject("winmgmts:\\.\root\cimv2")
-' [処理解説] WMIの Win32_Service を照会し、Name, StartName, State を取得します。
+' 処理解説: WMIの Win32_Service を照会し、Name, StartName, State を取得します。
 Set services = service.ExecQuery("SELECT Name, StartName, State FROM Win32_Service")
 For Each item In services
     If Not IsNull(item.StartName) Then

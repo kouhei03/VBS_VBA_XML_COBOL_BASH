@@ -4,10 +4,14 @@
 ' 実行結果: UACに関連するポリシー値を確認する処理の結果やエラーをコンソールに表示します。
 
 Option Explicit
-Dim registry, result, settingName, settingValue
+
+Dim registry
+Dim result
+Dim settingName
+Dim settingValue
 Set registry = GetObject("winmgmts:{impersonationLevel=impersonate}!\\.\root\default:StdRegProv")
 For Each settingName In Array("EnableLUA", "ConsentPromptBehaviorAdmin", "PromptOnSecureDesktop", "FilterAdministratorToken")
-    ' [処理解説] 指定した型のレジストリ値をStdRegProvから取得します。
+    ' 処理解説: 指定した型のレジストリ値をStdRegProvから取得します。
     result = registry.GetDWORDValue(&H80000002, "SOFTWARE\Microsoft\Windows\CurrentVersion\Policies\System", settingName, settingValue)
     If result = 0 Then
         WScript.Echo settingName & "=" & settingValue

@@ -6,16 +6,22 @@
 
 Option Explicit
 
-Dim registry, hiveName, hive, subKey, valueName, value, result
+Dim registry
+Dim hiveName
+Dim hive
+Dim subKey
+Dim valueName
+Dim value
+Dim result
 
-' [処理解説] 必要な引数の数が合わない場合、使い方を表示して終了します。
+' 処理解説: 必要な引数の数が合わない場合、使い方を表示して終了します。
 If WScript.Arguments.Count <> 3 Then
     WScript.Echo "Usage: cscript //nologo ReadRegistryDword.vbs <HKCU|HKLM|HKCR|HKU|HKCC> <subkey> <value-name>"
     WScript.Quit 2
 End If
 
 hiveName = UCase(WScript.Arguments(0))
-' [処理解説] 入力されたハイブ名をStdRegProvで使用する定数に対応付けます。
+' 処理解説: 入力されたハイブ名をStdRegProvで使用する定数に対応付けます。
 Select Case hiveName
     Case "HKCU": hive = &H80000001
     Case "HKLM": hive = &H80000002
@@ -31,7 +37,7 @@ subKey = WScript.Arguments(1)
 valueName = WScript.Arguments(2)
 Set registry = GetObject( _
     "winmgmts:{impersonationLevel=impersonate}!\\.\root\default:StdRegProv")
-' [処理解説] 指定した型のレジストリ値をStdRegProvから取得します。
+' 処理解説: 指定した型のレジストリ値をStdRegProvから取得します。
 result = registry.GetDWORDValue(hive, subKey, valueName, value)
 
 If result <> 0 Then

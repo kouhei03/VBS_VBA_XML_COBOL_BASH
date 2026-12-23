@@ -4,9 +4,14 @@
 ' 実行結果: パーティション総量/使用量/空き容量処理の結果やエラーをコンソールに表示します。
 
 Option Explicit
-Dim service, drives, drive, usedBytes, usedPercent
+
+Dim service
+Dim drives
+Dim drive
+Dim usedBytes
+Dim usedPercent
 Set service = GetObject("winmgmts:\\.\root\cimv2")
-' [処理解説] WMIの Win32_LogicalDisk を照会し、DeviceID, Size, FreeSpace, FileSystem を取得します。
+' 処理解説: WMIの Win32_LogicalDisk を照会し、DeviceID, Size, FreeSpace, FileSystem を取得します。
 Set drives = service.ExecQuery("SELECT DeviceID, Size, FreeSpace, FileSystem FROM Win32_LogicalDisk WHERE DriveType = 3")
 For Each drive In drives
     If Not IsNull(drive.Size) And Not IsNull(drive.FreeSpace) Then

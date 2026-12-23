@@ -6,8 +6,11 @@
 
 Option Explicit
 
-Dim shareName, folderPath, fso, expression
-' [処理解説] 必要な引数の数が合わない場合、使い方を表示して終了します。
+Dim shareName
+Dim folderPath
+Dim fso
+Dim expression
+' 処理解説: 必要な引数の数が合わない場合、使い方を表示して終了します。
 If WScript.Arguments.Count <> 2 Then
     WScript.Echo "Usage: cscript //nologo 192_CreateSharePreview.vbs <share-name> <existing-folder>"
     WScript.Quit 2

@@ -1,10 +1,24 @@
-' 概要: ローカルNIC/IP情報とルーティングテーブルを新規ZIPに収集します。外部送信なし。
+' ファイル概要: ローカルNIC/IP情報とルーティングテーブルを新規ZIPに収集します。外部送信なし。
 ' 実行方法: Usage: cscript //nologo 050_LocalNetworkDiagnostics.vbs <new-report.zip>
-' 処理結果: ローカル情報を新規ZIPに収集。処理結果や状態はコンソールに表示されます。
-' コード解説: WMIの照会結果を列挙し、条件に一致する情報を処理します。
+' 実行結果: ローカル情報を新規ZIPに収集。処理結果や状態はコンソールに表示されます。
+' 処理解説: WMIの照会結果を列挙し、条件に一致する情報を処理します。
 Option Explicit
-Dim fso, archivePath, reportPath, tempFolder, output, service, adapters, adapter
-Dim shell, runner, zipFolder, sourceFolder, deadline, lastSize, stableSince
+
+Dim fso
+Dim archivePath
+Dim reportPath
+Dim tempFolder
+Dim output
+Dim service
+Dim adapters
+Dim adapter
+Dim shell
+Dim runner
+Dim zipFolder
+Dim sourceFolder
+Dim deadline
+Dim lastSize
+Dim stableSince
 ' 引数の数を検証し、誤った呼び出しではUsageを表示して終了します。
 If WScript.Arguments.Count <> 1 Then
     WScript.Echo "Usage: cscript //nologo 050_LocalNetworkDiagnostics.vbs <new-report.zip>"
@@ -23,7 +37,7 @@ reportPath = fso.BuildPath(tempFolder, "network-diagnostics.txt")
 Set output = fso.CreateTextFile(reportPath, False, True)
 output.WriteLine "Local network diagnostics " & Now
 Set service = GetObject("winmgmts:\\.\root\cimv2")
-' 主処理: WMIの照会結果を処理します。
+' 処理: WMIの照会結果を処理します。
 Set adapters = service.ExecQuery("SELECT Description, MACAddress, IPAddress, DefaultIPGateway FROM Win32_NetworkAdapterConfiguration WHERE IPEnabled=True")
 For Each adapter In adapters
     output.WriteLine "Adapter=" & ScalarText(adapter.Description)
@@ -86,7 +100,8 @@ fso.DeleteFolder tempFolder, True
 WScript.Echo "Local-only diagnostic ZIP created: " & archivePath
 WScript.Echo "Review internal network addresses before sharing the archive."
 Function ValuesText(values)
-    Dim value, result
+    Dim value
+    Dim result
     result = ""
     If Not IsNull(values) Then
         For Each value In values
