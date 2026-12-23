@@ -1,13 +1,16 @@
-' 概要: 現在のユーザーのTask Manager制限ポリシーを照会します。
+' ファイル概要: 現在のユーザーのTask Manager制限ポリシーを照会します。
 ' 実行方法: cscript //nologo 160_TaskManagerPolicyAudit.vbs
-' 処理結果: Task Manager制限ポリシー確認。処理結果や状態はコンソールに表示されます。
-' コード解説: レジストリ値を読み取り、値または読み取りエラーを表示します。
+' 実行結果: Task Manager制限ポリシー確認。処理結果や状態はコンソールに表示されます。
+' 処理解説: レジストリ値を読み取り、値または読み取りエラーを表示します。
 Option Explicit
-Dim shell, path, value
+
+Dim shell
+Dim path
+Dim value
 Set shell = CreateObject("WScript.Shell")
 path = "HKEY_CURRENT_USER\Software\Microsoft\Windows\CurrentVersion\Policies\System\DisableTaskMgr"
 On Error Resume Next
-' 主処理: 対象のレジストリ値を読み取ります。
+' 処理: 対象のレジストリ値を読み取ります。
 value = shell.RegRead(path)
 If Err.Number <> 0 Then
     WScript.Echo "DisableTaskMgr=(not set)"

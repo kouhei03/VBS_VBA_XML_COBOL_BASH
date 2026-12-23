@@ -5,9 +5,11 @@
 
 Option Explicit
 
-Dim service, systems, system
+Dim service
+Dim systems
+Dim system
 Set service = GetObject("winmgmts:\\.\root\cimv2")
-' [処理解説] WMIの Win32_ComputerSystem を照会し、PartOfDomain, Domain, Workgroup を取得します。
+' 処理解説: WMIの Win32_ComputerSystem を照会し、PartOfDomain, Domain, Workgroup を取得します。
 Set systems = service.ExecQuery( _
     "SELECT PartOfDomain, Domain, Workgroup FROM Win32_ComputerSystem")
 

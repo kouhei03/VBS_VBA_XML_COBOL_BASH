@@ -5,9 +5,13 @@
 
 Option Explicit
 
-Dim service, batteries, battery, found, batteryState
+Dim service
+Dim batteries
+Dim battery
+Dim found
+Dim batteryState
 Set service = GetObject("winmgmts:\\.\root\cimv2")
-' [処理解説] WMIの Win32_Battery を照会し、EstimatedChargeRemaining, BatteryStatus, Status を取得します。
+' 処理解説: WMIの Win32_Battery を照会し、EstimatedChargeRemaining, BatteryStatus, Status を取得します。
 Set batteries = service.ExecQuery( _
     "SELECT EstimatedChargeRemaining, BatteryStatus, Status FROM Win32_Battery")
 

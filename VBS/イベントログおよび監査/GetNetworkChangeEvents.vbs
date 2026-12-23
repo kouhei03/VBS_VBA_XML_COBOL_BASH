@@ -5,12 +5,15 @@
 
 Option Explicit
 
-Dim timeFilter, service, events, eventItem
+Dim timeFilter
+Dim service
+Dim events
+Dim eventItem
 Set timeFilter = CreateObject("WbemScripting.SWbemDateTime")
-' [処理解説] 指定した期間の開始時刻をWMIの日時形式に変換して照会条件に使用します。
+' 処理解説: 指定した期間の開始時刻をWMIの日時形式に変換して照会条件に使用します。
 timeFilter.SetVarDate DateAdd("h", -24, Now), True
 Set service = GetObject("winmgmts:\\.\root\cimv2")
-' [処理解説] WMIの Win32_NTLogEvent を照会し、EventCode, SourceName, TimeGenerated, RecordNumber を取得します。
+' 処理解説: WMIの Win32_NTLogEvent を照会し、EventCode, SourceName, TimeGenerated, RecordNumber を取得します。
 Set events = service.ExecQuery( _
     "SELECT EventCode, SourceName, TimeGenerated, RecordNumber FROM " & _
     "Win32_NTLogEvent WHERE Logfile='System' " & _

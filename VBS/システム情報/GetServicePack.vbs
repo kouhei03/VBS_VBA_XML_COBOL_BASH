@@ -5,9 +5,11 @@
 
 Option Explicit
 
-Dim service, systems, system
+Dim service
+Dim systems
+Dim system
 Set service = GetObject("winmgmts:\\.\root\cimv2")
-' [処理解説] WMIの Win32_OperatingSystem を照会し、ServicePackMajorVersion, ServicePackMinorVersion を取得します。
+' 処理解説: WMIの Win32_OperatingSystem を照会し、ServicePackMajorVersion, ServicePackMinorVersion を取得します。
 Set systems = service.ExecQuery( _
     "SELECT ServicePackMajorVersion, ServicePackMinorVersion FROM Win32_OperatingSystem")
 

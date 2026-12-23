@@ -5,10 +5,15 @@
 
 Option Explicit
 
-Dim service, settings, setting, usages, usage, found
+Dim service
+Dim settings
+Dim setting
+Dim usages
+Dim usage
+Dim found
 Set service = GetObject("winmgmts:\\.\root\cimv2")
 
-' [処理解説] WMIの Win32_PageFileSetting を照会し、Name, InitialSize, MaximumSize を取得します。
+' 処理解説: WMIの Win32_PageFileSetting を照会し、Name, InitialSize, MaximumSize を取得します。
 Set settings = service.ExecQuery( _
     "SELECT Name, InitialSize, MaximumSize FROM Win32_PageFileSetting")
 found = False
@@ -20,7 +25,7 @@ For Each setting In settings
 Next
 If Not found Then WScript.Echo "No explicit page file settings returned (possibly system-managed)."
 
-' [処理解説] WMIの Win32_PageFileUsage を照会し、Name, AllocatedBaseSize, CurrentUsage, PeakUsage を取得します。
+' 処理解説: WMIの Win32_PageFileUsage を照会し、Name, AllocatedBaseSize, CurrentUsage, PeakUsage を取得します。
 Set usages = service.ExecQuery( _
     "SELECT Name, AllocatedBaseSize, CurrentUsage, PeakUsage FROM Win32_PageFileUsage")
 For Each usage In usages

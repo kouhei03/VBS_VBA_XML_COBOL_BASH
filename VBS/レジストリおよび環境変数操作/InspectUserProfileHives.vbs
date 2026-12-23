@@ -4,10 +4,16 @@
 ' 実行結果: ユーザープロファイルのSIDとハイブの状態を確認する処理の結果やエラーをコンソールに表示します。
 
 Option Explicit
-Dim service, profiles, profile, fso, hivePath, hiveExists
+
+Dim service
+Dim profiles
+Dim profile
+Dim fso
+Dim hivePath
+Dim hiveExists
 Set service = GetObject("winmgmts:{impersonationLevel=impersonate}!\\.\root\cimv2")
 Set fso = CreateObject("Scripting.FileSystemObject")
-' [処理解説] WMIの Win32_UserProfile を照会し、SID, LocalPath, Loaded を取得します。
+' 処理解説: WMIの Win32_UserProfile を照会し、SID, LocalPath, Loaded を取得します。
 Set profiles = service.ExecQuery("SELECT SID, LocalPath, Loaded FROM Win32_UserProfile WHERE Special = FALSE")
 For Each profile In profiles
     hivePath = profile.LocalPath & "\NTUSER.DAT"

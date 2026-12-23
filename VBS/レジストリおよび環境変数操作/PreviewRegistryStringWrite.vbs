@@ -5,7 +5,12 @@
 ' 実行結果: レジストリ文字列の書き込み対象と文字数を確認する（書き込みなし）処理の結果やエラーをコンソールに表示します。
 
 Option Explicit
-Dim args, hiveName, subKey, valueName, proposedValue
+
+Dim args
+Dim hiveName
+Dim subKey
+Dim valueName
+Dim proposedValue
 Set args = WScript.Arguments
 If args.Count <> 4 Then
     WScript.Echo "Usage: cscript //nologo PreviewRegistryStringWrite.vbs <hive> <subkey> <value-name> <value>"
@@ -19,7 +24,7 @@ If InStr("|HKCU|HKLM|HKCR|HKU|HKCC|", "|" & hiveName & "|") = 0 Then
     WScript.Echo "Unsupported registry hive: " & hiveName
     WScript.Quit 2
 End If
-' [処理解説] 指定された値の内容は表示せず、書き込み対象と文字数だけを確認します。
+' 処理解説: 指定された値の内容は表示せず、書き込み対象と文字数だけを確認します。
 WScript.Echo "READ-ONLY PREVIEW; no registry value was written."
 WScript.Echo "Target: " & hiveName & "\" & subKey & "\" & valueName
 WScript.Echo "Proposed REG_SZ character count: " & Len(proposedValue)

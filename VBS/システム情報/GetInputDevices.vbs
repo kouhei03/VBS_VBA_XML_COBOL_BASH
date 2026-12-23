@@ -5,18 +5,20 @@
 
 Option Explicit
 
-Dim service, devices, device
+Dim service
+Dim devices
+Dim device
 Set service = GetObject("winmgmts:\\.\root\cimv2")
 
 WScript.Echo "Keyboards:"
-' [処理解説] WMIの Win32_Keyboard を照会し、Description を取得します。
+' 処理解説: WMIの Win32_Keyboard を照会し、Description を取得します。
 Set devices = service.ExecQuery("SELECT Description FROM Win32_Keyboard")
 For Each device In devices
     WScript.Echo "  " & device.Description
 Next
 
 WScript.Echo "Pointing devices:"
-' [処理解説] WMIの Win32_PointingDevice を照会し、Description を取得します。
+' 処理解説: WMIの Win32_PointingDevice を照会し、Description を取得します。
 Set devices = service.ExecQuery("SELECT Description FROM Win32_PointingDevice")
 For Each device In devices
     WScript.Echo "  " & device.Description

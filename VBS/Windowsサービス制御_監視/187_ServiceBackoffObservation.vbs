@@ -6,15 +6,23 @@
 
 ' 指定サービスの状態を、最大5回の段階的間隔で観察します。再起動はしません。
 Option Explicit
-Dim serviceName, validator, service, services, item, attempt, delaySeconds, found
-' [処理解説] 必要な引数の数が合わない場合、使い方を表示して終了します。
+
+Dim serviceName
+Dim validator
+Dim service
+Dim services
+Dim item
+Dim attempt
+Dim delaySeconds
+Dim found
+' 処理解説: 必要な引数の数が合わない場合、使い方を表示して終了します。
 If WScript.Arguments.Count <> 1 Then
     WScript.Echo "Usage: cscript //nologo 187_ServiceBackoffObservation.vbs <service-name>"
     WScript.Quit 2
 End If
 serviceName = Trim(WScript.Arguments(0))
 Set validator = New RegExp
-' [処理解説] 引数に許可する文字を限定して名前を検証します。
+' 処理解説: 引数に許可する文字を限定して名前を検証します。
 validator.Pattern = "^[A-Za-z0-9_.-]+$"
 If Not validator.Test(serviceName) Then
     WScript.Echo "Invalid service name."
@@ -22,7 +30,7 @@ If Not validator.Test(serviceName) Then
 End If
 Set service = GetObject("winmgmts:\\.\root\cimv2")
 For attempt = 1 To 5
-    ' [処理解説] WMIの Win32_Service を照会し、Name, State を取得します。
+    ' 処理解説: WMIの Win32_Service を照会し、Name, State を取得します。
     Set services = service.ExecQuery("SELECT Name, State FROM Win32_Service")
     found = False
     For Each item In services
@@ -37,7 +45,7 @@ For attempt = 1 To 5
         WScript.Quit 3
     End If
     delaySeconds = attempt * 2
-    ' [処理解説] 次の処理まで指定されたミリ秒だけ待機します。
+    ' 処理解説: 次の処理まで指定されたミリ秒だけ待機します。
     If attempt < 5 Then WScript.Sleep delaySeconds * 1000
 Next
 WScript.Echo "Observation complete; no recovery action was taken."

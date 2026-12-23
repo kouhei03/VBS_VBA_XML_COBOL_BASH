@@ -1,9 +1,15 @@
-' 概要: ごみ箱の内容と件数を表示します。完全削除は確認語を指定した場合だけ実行します。
+' ファイル概要: ごみ箱の内容と件数を表示します。完全削除は確認語を指定した場合だけ実行します。
 ' 実行方法: Usage: cscript //nologo 029_EmptyRecycleBin.vbs [EMPTY-RECYCLE-BIN]
-' 処理結果: ごみ箱の内容表示／確認語指定時の削除要求。処理結果や状態はコンソールに表示されます。
-' コード解説: スクリプト引数を使って対象を特定し、検証後に処理します。
+' 実行結果: ごみ箱の内容表示／確認語指定時の削除要求。処理結果や状態はコンソールに表示されます。
+' 処理解説: スクリプト引数を使って対象を特定し、検証後に処理します。
 Option Explicit
-Dim shell, recycleBin, items, item, confirm, count
+
+Dim shell
+Dim recycleBin
+Dim items
+Dim item
+Dim confirm
+Dim count
 confirm = ""
 ' 引数の数を検証し、誤った呼び出しではUsageを表示して終了します。
 If WScript.Arguments.Count > 1 Then
@@ -15,7 +21,7 @@ Set shell = CreateObject("Shell.Application")
 Set recycleBin = shell.Namespace(10)
 Set items = recycleBin.Items
 count = items.Count
-' 主処理: 対象の一覧を1件ずつ処理します。
+' 処理: 対象の一覧を1件ずつ処理します。
 For Each item In items
     WScript.Echo item.Name
 Next

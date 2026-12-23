@@ -4,9 +4,12 @@
 ' 実行結果: GPU状態診断（有効/無効を断定できません）処理の結果やエラーをコンソールに表示します。
 
 Option Explicit
-Dim service, adapters, adapter
+
+Dim service
+Dim adapters
+Dim adapter
 Set service = GetObject("winmgmts:\\.\root\cimv2")
-' [処理解説] WMIの Win32_VideoController を照会し、Name, Status, Availability, VideoModeDescription を取得します。
+' 処理解説: WMIの Win32_VideoController を照会し、Name, Status, Availability, VideoModeDescription を取得します。
 Set adapters = service.ExecQuery("SELECT Name, Status, Availability, VideoModeDescription FROM Win32_VideoController")
 For Each adapter In adapters
     WScript.Echo adapter.Name & " Status=" & adapter.Status & " Availability=" & adapter.Availability

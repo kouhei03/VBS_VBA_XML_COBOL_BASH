@@ -5,14 +5,21 @@
 ' 実行結果: レジストリキーの読み取り可否を確認する（エクスポートなし）処理の結果やエラーをコンソールに表示します。
 
 Option Explicit
-Dim registry, hiveName, hive, subKey, result, names, types
-' [処理解説] 必要な引数の数が合わない場合、使い方を表示して終了します。
+
+Dim registry
+Dim hiveName
+Dim hive
+Dim subKey
+Dim result
+Dim names
+Dim types
+' 処理解説: 必要な引数の数が合わない場合、使い方を表示して終了します。
 If WScript.Arguments.Count <> 2 Then
     WScript.Echo "Usage: cscript //nologo CheckRegistryExportSource.vbs <hive> <subkey>"
     WScript.Quit 2
 End If
 hiveName = UCase(WScript.Arguments(0))
-' [処理解説] 入力されたハイブ名をStdRegProvで使用する定数に対応付けます。
+' 処理解説: 入力されたハイブ名をStdRegProvで使用する定数に対応付けます。
 Select Case hiveName
     Case "HKCR": hive = &H80000000
     Case "HKCU": hive = &H80000001
@@ -25,7 +32,7 @@ Select Case hiveName
 End Select
 subKey = WScript.Arguments(1)
 Set registry = GetObject("winmgmts:{impersonationLevel=impersonate}!\\.\root\default:StdRegProv")
-' [処理解説] 指定キーの値名と型を列挙します。値データはこの操作では取得しません。
+' 処理解説: 指定キーの値名と型を列挙します。値データはこの操作では取得しません。
 result = registry.EnumValues(hive, subKey, names, types)
 If result <> 0 Then
     WScript.Echo "Registry export source is unavailable; WMI return code: " & result

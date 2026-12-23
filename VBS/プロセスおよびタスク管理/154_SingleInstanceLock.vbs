@@ -4,13 +4,18 @@
 ' 実行結果: ロックファイルの単一起動デモ処理の結果やエラーをコンソールに表示します。
 
 Option Explicit
-Dim fso, shell, lockPath, lockFile, errorNumber
+
+Dim fso
+Dim shell
+Dim lockPath
+Dim lockFile
+Dim errorNumber
 Set fso=CreateObject("Scripting.FileSystemObject")
 Set shell=CreateObject("WScript.Shell")
 lockPath=shell.ExpandEnvironmentStrings("%TEMP%") & "\vbs-process-example.lock"
 If fso.FileExists(lockPath) Then WScript.Echo "Lock exists: " & lockPath: WScript.Quit 1
 On Error Resume Next
-' [処理解説] 上書き引数をFalseにして、新しい出力ファイルのみを作成します。
+' 処理解説: 上書き引数をFalseにして、新しい出力ファイルのみを作成します。
 Set lockFile=fso.CreateTextFile(lockPath,False,False)
 errorNumber=Err.Number
 Err.Clear

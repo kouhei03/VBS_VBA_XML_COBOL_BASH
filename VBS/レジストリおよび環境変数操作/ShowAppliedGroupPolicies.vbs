@@ -4,9 +4,12 @@
 ' 実行結果: gpresultで適用済みグループポリシーを照会する処理の結果やエラーをコンソールに表示します。
 
 Option Explicit
-Dim shell, process, line
+
+Dim shell
+Dim process
+Dim line
 Set shell = CreateObject("WScript.Shell")
-' [処理解説] 外部プロセスを起動し、出力ストリームと終了コードを取得できるオブジェクトを受け取ります。
+' 処理解説: 外部プロセスを起動し、出力ストリームと終了コードを取得できるオブジェクトを受け取ります。
 Set process = shell.Exec("gpresult.exe /scope computer /r")
 Do While Not process.StdOut.AtEndOfStream
     line = process.StdOut.ReadLine

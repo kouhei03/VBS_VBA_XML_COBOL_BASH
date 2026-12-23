@@ -6,8 +6,11 @@
 
 Option Explicit
 
-Dim errorNumber, errorSource, errorDescription, integerPattern
-' [処理解説] 必要な引数の数が合わない場合、使い方を表示して終了します。
+Dim errorNumber
+Dim errorSource
+Dim errorDescription
+Dim integerPattern
+' 処理解説: 必要な引数の数が合わない場合、使い方を表示して終了します。
 If WScript.Arguments.Count <> 3 Then
     WScript.Echo "Usage: cscript //nologo 165_SanitizedErrorSummary.vbs <number> <source> <description>"
     WScript.Quit 2
@@ -38,7 +41,7 @@ Function Redact(text)
     Set expression = New RegExp
     expression.Global = True
     expression.IgnoreCase = True
-    ' [処理解説] 指定したキー名と区切りに一致する値だけをマスクします。すべての機密情報を検出するものではありません。
+    ' 処理解説: 指定したキー名と区切りに一致する値だけをマスクします。すべての機密情報を検出するものではありません。
     expression.Pattern = "(password|passwd|token|secret|api[_-]?key)\s*[:=]\s*[^;\s,]+"
     Redact = expression.Replace(text, "$1=[REDACTED]")
 End Function

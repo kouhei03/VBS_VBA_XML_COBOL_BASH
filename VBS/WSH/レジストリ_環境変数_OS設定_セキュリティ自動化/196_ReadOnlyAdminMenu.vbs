@@ -1,9 +1,14 @@
-' 概要: 対話メニューから読み取り専用の環境・UAC監査を選択します。
+' ファイル概要: 対話メニューから読み取り専用の環境・UAC監査を選択します。
 ' 実行方法: cscript //nologo 196_ReadOnlyAdminMenu.vbs
-' 処理結果: 対話式の読み取り専用監査メニュー。処理結果や状態はコンソールに表示されます。
-' コード解説: レジストリ値を読み取り、値または読み取りエラーを表示します。
+' 実行結果: 対話式の読み取り専用監査メニュー。処理結果や状態はコンソールに表示されます。
+' 処理解説: レジストリ値を読み取り、値または読み取りエラーを表示します。
 Option Explicit
-Dim choice, shell, env, value, keyPath
+
+Dim choice
+Dim shell
+Dim env
+Dim value
+Dim keyPath
 WScript.Echo "1. Current user PATH (value omitted)"
 WScript.Echo "2. UAC EnableLUA status"
 WScript.Echo "0. Exit"
@@ -21,7 +26,7 @@ Select Case choice
     Case "2"
         keyPath = "HKEY_LOCAL_MACHINE\SOFTWARE\Microsoft\Windows\CurrentVersion\Policies\System\EnableLUA"
         On Error Resume Next
-        ' 主処理: 対象のレジストリ値を読み取ります。
+        ' 処理: 対象のレジストリ値を読み取ります。
         value = shell.RegRead(keyPath)
         If Err.Number = 0 Then
             WScript.Echo "EnableLUA=" & value

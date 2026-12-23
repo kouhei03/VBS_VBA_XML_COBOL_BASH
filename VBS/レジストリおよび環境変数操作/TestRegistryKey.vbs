@@ -6,17 +6,26 @@
 
 Option Explicit
 
-Dim registry, hiveName, hive, subKey, parentKey, childKey
-Dim separator, result, children, child, found
+Dim registry
+Dim hiveName
+Dim hive
+Dim subKey
+Dim parentKey
+Dim childKey
+Dim separator
+Dim result
+Dim children
+Dim child
+Dim found
 
-' [処理解説] 必要な引数の数が合わない場合、使い方を表示して終了します。
+' 処理解説: 必要な引数の数が合わない場合、使い方を表示して終了します。
 If WScript.Arguments.Count <> 2 Then
     WScript.Echo "Usage: cscript //nologo TestRegistryKey.vbs <HKCU|HKLM|HKCR|HKU|HKCC> <subkey>"
     WScript.Quit 2
 End If
 
 hiveName = UCase(WScript.Arguments(0))
-' [処理解説] 入力されたハイブ名をStdRegProvで使用する定数に対応付けます。
+' 処理解説: 入力されたハイブ名をStdRegProvで使用する定数に対応付けます。
 Select Case hiveName
     Case "HKCU": hive = &H80000001
     Case "HKLM": hive = &H80000002
@@ -45,7 +54,7 @@ End If
 
 Set registry = GetObject( _
     "winmgmts:{impersonationLevel=impersonate}!\\.\root\default:StdRegProv")
-' [処理解説] 指定キーの直下のサブキーを列挙します。再帰的な走査ではありません。
+' 処理解説: 指定キーの直下のサブキーを列挙します。再帰的な走査ではありません。
 result = registry.EnumKey(hive, parentKey, children)
 
 If result <> 0 Then

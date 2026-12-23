@@ -4,9 +4,13 @@
 ' 実行結果: メモリ規格と速度処理の結果やエラーをコンソールに表示します。
 
 Option Explicit
-Dim service, modules, module, memoryTypeName
+
+Dim service
+Dim modules
+Dim module
+Dim memoryTypeName
 Set service = GetObject("winmgmts:\\.\root\cimv2")
-' [処理解説] WMIの Win32_PhysicalMemory を照会し、DeviceLocator, SMBIOSMemoryType, MemoryType, Speed, ConfiguredClockSpeed を取得します。
+' 処理解説: WMIの Win32_PhysicalMemory を照会し、DeviceLocator, SMBIOSMemoryType, MemoryType, Speed, ConfiguredClockSpeed を取得します。
 Set modules = service.ExecQuery("SELECT DeviceLocator, SMBIOSMemoryType, MemoryType, Speed, ConfiguredClockSpeed FROM Win32_PhysicalMemory")
 For Each module In modules
     Select Case module.SMBIOSMemoryType

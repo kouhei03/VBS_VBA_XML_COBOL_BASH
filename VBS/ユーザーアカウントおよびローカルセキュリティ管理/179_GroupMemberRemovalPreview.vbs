@@ -6,9 +6,20 @@
 
 Option Explicit
 
-Dim groupName, userName, service, groups, group, members, member
-Dim groupFound, memberFound, memberDomain, memberName, separator, memberLabel
-' [処理解説] 必要な引数の数が合わない場合、使い方を表示して終了します。
+Dim groupName
+Dim userName
+Dim service
+Dim groups
+Dim group
+Dim members
+Dim member
+Dim groupFound
+Dim memberFound
+Dim memberDomain
+Dim memberName
+Dim separator
+Dim memberLabel
+' 処理解説: 必要な引数の数が合わない場合、使い方を表示して終了します。
 If WScript.Arguments.Count <> 2 Then
     WScript.Echo "Usage: cscript //nologo 179_GroupMemberRemovalPreview.vbs <local-group> <member>"
     WScript.Quit 2
@@ -20,7 +31,7 @@ If Not IsSafeName(groupName) Or Not IsSafeName(userName) Then
     WScript.Quit 2
 End If
 Set service = GetObject("winmgmts:\\.\root\cimv2")
-' [処理解説] WMIの Win32_Group を照会し、Name を取得します。
+' 処理解説: WMIの Win32_Group を照会し、Name を取得します。
 Set groups = service.ExecQuery( _
     "SELECT Name FROM Win32_Group WHERE LocalAccount=True")
 groupFound = False

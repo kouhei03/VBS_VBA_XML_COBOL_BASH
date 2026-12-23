@@ -1,11 +1,14 @@
-' 概要: Runキーの登録値を読み取ります。レジストリの変更や自動起動切替は行いません。
+' ファイル概要: Runキーの登録値を読み取ります。レジストリの変更や自動起動切替は行いません。
 ' 実行方法: cscript //nologo 099_StartupRegistryAudit.vbs
-' 処理結果: Runキー登録値の監査（変更なし）。処理結果や状態はコンソールに表示されます。
-' コード解説: 外部コマンドの標準出力・標準エラーを読み取って結果を処理します。
+' 実行結果: Runキー登録値の監査（変更なし）。処理結果や状態はコンソールに表示されます。
+' 処理解説: 外部コマンドの標準出力・標準エラーを読み取って結果を処理します。
 Option Explicit
-Dim shell, runner, line
+
+Dim shell
+Dim runner
+Dim line
 Set shell = CreateObject("WScript.Shell")
-' 主処理: 外部コマンドの出力を読み取ります。
+' 処理: 外部コマンドの出力を読み取ります。
 Set runner = shell.Exec("powershell.exe -NoProfile -NonInteractive -Command " & Chr(34) & _
     "$paths=@('HKCU:\Software\Microsoft\Windows\CurrentVersion\Run','HKLM:\Software\Microsoft\Windows\CurrentVersion\Run'); foreach($p in $paths){ if(Test-Path $p){ Get-ItemProperty $p | Format-List } }" & Chr(34))
 Do While Not runner.StdOut.AtEndOfStream

@@ -6,8 +6,9 @@
 
 Option Explicit
 
-Dim severity, messageText
-' [処理解説] 必要な引数の数が合わない場合、使い方を表示して終了します。
+Dim severity
+Dim messageText
+' 処理解説: 必要な引数の数が合わない場合、使い方を表示して終了します。
 If WScript.Arguments.Count <> 2 Then
     WScript.Echo "Usage: cscript //nologo 145_EventSeverityWritePreview.vbs <Information|Warning> <message>"
     WScript.Quit 2

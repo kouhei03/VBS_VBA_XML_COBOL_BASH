@@ -4,9 +4,14 @@
 ' 実行結果: 統合/外部GPU識別用情報処理の結果やエラーをコンソールに表示します。
 
 Option Explicit
-Dim service, adapters, adapter, identity, classification
+
+Dim service
+Dim adapters
+Dim adapter
+Dim identity
+Dim classification
 Set service = GetObject("winmgmts:\\.\root\cimv2")
-' [処理解説] WMIの Win32_VideoController を照会し、Name, AdapterCompatibility, VideoProcessor, PNPDeviceID を取得します。
+' 処理解説: WMIの Win32_VideoController を照会し、Name, AdapterCompatibility, VideoProcessor, PNPDeviceID を取得します。
 Set adapters = service.ExecQuery("SELECT Name, AdapterCompatibility, VideoProcessor, PNPDeviceID FROM Win32_VideoController")
 For Each adapter In adapters
     identity = LCase(SafeText(adapter.Name) & " " & SafeText(adapter.AdapterCompatibility) & " " & SafeText(adapter.VideoProcessor))

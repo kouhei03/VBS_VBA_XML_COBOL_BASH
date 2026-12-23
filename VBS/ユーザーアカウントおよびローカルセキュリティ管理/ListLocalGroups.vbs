@@ -5,9 +5,11 @@
 
 Option Explicit
 
-Dim service, groups, group
+Dim service
+Dim groups
+Dim group
 Set service = GetObject("winmgmts:\\.\root\cimv2")
-' [処理解説] WMIの Win32_Group を照会し、Name, Description を取得します。
+' 処理解説: WMIの Win32_Group を照会し、Name, Description を取得します。
 Set groups = service.ExecQuery( _
     "SELECT Name, Description FROM Win32_Group WHERE LocalAccount=True")
 

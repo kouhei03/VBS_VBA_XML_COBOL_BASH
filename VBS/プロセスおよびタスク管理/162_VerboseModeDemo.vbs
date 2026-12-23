@@ -5,9 +5,11 @@
 ' 実行結果: verboseモード切替デモ処理の結果やエラーをコンソールに表示します。
 
 Option Explicit
-Dim verbose, i
+
+Dim verbose
+Dim i
 verbose=False
-' [処理解説] /verboseが指定された場合だけ追加の診断情報を表示します。
+' 処理解説: /verboseが指定された場合だけ追加の診断情報を表示します。
 For i=0 To WScript.Arguments.Count-1
     If LCase(WScript.Arguments(i))="/verbose" Then verbose=True
 Next

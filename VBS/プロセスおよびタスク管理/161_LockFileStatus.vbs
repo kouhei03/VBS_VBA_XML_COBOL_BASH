@@ -4,10 +4,13 @@
 ' 実行結果: ロックファイル状態照会処理の結果やエラーをコンソールに表示します。
 
 Option Explicit
-Dim fso, shell, lockPath
+
+Dim fso
+Dim shell
+Dim lockPath
 Set fso=CreateObject("Scripting.FileSystemObject")
 Set shell=CreateObject("WScript.Shell")
-' [処理解説] TEMPにある固定名のロックファイルを確認します。ファイルの作成・削除はしません。
+' 処理解説: TEMPにある固定名のロックファイルを確認します。ファイルの作成・削除はしません。
 lockPath=shell.ExpandEnvironmentStrings("%TEMP%") & "\vbs-process-example.lock"
 If fso.FileExists(lockPath) Then
     WScript.Echo "Lock file exists: " & lockPath

@@ -4,10 +4,15 @@
 ' 実行結果: 固定コマンドの実行時間計測処理の結果やエラーをコンソールに表示します。
 
 Option Explicit
-Dim shell, process, startedAt, elapsed, line
+
+Dim shell
+Dim process
+Dim startedAt
+Dim elapsed
+Dim line
 Set shell=CreateObject("WScript.Shell")
 startedAt=Timer
-' [処理解説] 外部プロセスを起動し、出力ストリームと終了コードを取得できるオブジェクトを受け取ります。
+' 処理解説: 外部プロセスを起動し、出力ストリームと終了コードを取得できるオブジェクトを受け取ります。
 Set process=shell.Exec("cmd.exe /c ver")
 Do While Not process.StdOut.AtEndOfStream
     line=process.StdOut.ReadLine

@@ -5,14 +5,20 @@
 
 Option Explicit
 
-Dim fso, shell, folderPath, folder, fileItem, count, totalBytes
+Dim fso
+Dim shell
+Dim folderPath
+Dim folder
+Dim fileItem
+Dim count
+Dim totalBytes
 Set fso = CreateObject("Scripting.FileSystemObject")
 Set shell = CreateObject("WScript.Shell")
 folderPath = fso.BuildPath(shell.ExpandEnvironmentStrings("%SystemRoot%"), "Minidump")
 count = 0
 totalBytes = 0
 
-' [処理解説] 標準フォルダーのDMPファイルを対象に、件数とサイズを集計します。
+' 処理解説: 標準フォルダーのDMPファイルを対象に、件数とサイズを集計します。
 If fso.FolderExists(folderPath) Then
     Set folder = fso.GetFolder(folderPath)
     For Each fileItem In folder.Files

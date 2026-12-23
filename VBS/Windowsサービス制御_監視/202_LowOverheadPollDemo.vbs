@@ -5,12 +5,15 @@
 
 ' 指定間隔で限定回数だけサービス数を照会し、簡単な低頻度ポーリング例を示します。
 Option Explicit
-Dim service, services, sample
+
+Dim service
+Dim services
+Dim sample
 Set service = GetObject("winmgmts:\\.\root\cimv2")
 For sample = 1 To 3
-    ' [処理解説] WMIの Win32_Service を照会し、Name を取得します。
+    ' 処理解説: WMIの Win32_Service を照会し、Name を取得します。
     Set services = service.ExecQuery("SELECT Name FROM Win32_Service")
     WScript.Echo CStr(Now) & vbTab & "Sample=" & sample & vbTab & "Services=" & services.Count
-    ' [処理解説] 次の処理まで指定されたミリ秒だけ待機します。
+    ' 処理解説: 次の処理まで指定されたミリ秒だけ待機します。
     If sample < 3 Then WScript.Sleep 10000
 Next

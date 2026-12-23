@@ -5,7 +5,10 @@
 
 Option Explicit
 
-Dim shell, command, standardOutput, standardError
+Dim shell
+Dim command
+Dim standardOutput
+Dim standardError
 Set shell = CreateObject("WScript.Shell")
 
 ' This fixed command displays local account policy and does not change it.

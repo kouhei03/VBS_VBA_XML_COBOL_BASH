@@ -1,9 +1,16 @@
-' 概要: ダウンロードファイルのサイズが指定秒数安定するまで待機します（最大300秒）。
+' ファイル概要: ダウンロードファイルのサイズが指定秒数安定するまで待機します（最大300秒）。
 ' 実行方法: Usage: cscript //nologo 044_WaitForDownloadStable.vbs <file> <stable-seconds-1..60>
-' 処理結果: ダウンロードファイルのサイズ安定待機。処理結果や状態はコンソールに表示されます。
-' コード解説: FileSystemObjectで対象パスを確認し、ファイルやフォルダーを処理します。
+' 実行結果: ダウンロードファイルのサイズ安定待機。処理結果や状態はコンソールに表示されます。
+' 処理解説: FileSystemObjectで対象パスを確認し、ファイルやフォルダーを処理します。
 Option Explicit
-Dim fso, path, stableSeconds, previousSize, stableSince, deadline, currentSize
+
+Dim fso
+Dim path
+Dim stableSeconds
+Dim previousSize
+Dim stableSince
+Dim deadline
+Dim currentSize
 ' 引数の数を検証し、誤った呼び出しではUsageを表示して終了します。
 If WScript.Arguments.Count <> 2 Then
     WScript.Echo "Usage: cscript //nologo 044_WaitForDownloadStable.vbs <file> <stable-seconds-1..60>"
@@ -20,7 +27,7 @@ stableSeconds = CLng(WScript.Arguments(1))
 deadline = DateAdd("s", 300, Now)
 previousSize = -1
 stableSince = Now
-' 主処理: 条件を確認しながら処理を繰り返します。
+' 処理: 条件を確認しながら処理を繰り返します。
 Do While Now < deadline
     If fso.FileExists(path) Then
         currentSize = fso.GetFile(path).Size

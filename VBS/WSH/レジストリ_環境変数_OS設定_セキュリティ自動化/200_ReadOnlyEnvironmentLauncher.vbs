@@ -1,11 +1,18 @@
-' 概要: OS、UAC、環境変数の構成状態をまとめて表示します。設定変更はしません。
+' ファイル概要: OS、UAC、環境変数の構成状態をまとめて表示します。設定変更はしません。
 ' 実行方法: cscript //nologo 200_ReadOnlyEnvironmentLauncher.vbs
-' 処理結果: OS・環境・UACの読み取り専用サマリー。処理結果や状態はコンソールに表示されます。
-' コード解説: WMIの照会結果を列挙し、条件に一致する情報を処理します。
+' 実行結果: OS・環境・UACの読み取り専用サマリー。処理結果や状態はコンソールに表示されます。
+' 処理解説: WMIの照会結果を列挙し、条件に一致する情報を処理します。
 Option Explicit
-Dim service, systems, item, shell, env, value, keyPath
+
+Dim service
+Dim systems
+Dim item
+Dim shell
+Dim env
+Dim value
+Dim keyPath
 Set service = GetObject("winmgmts:\\.\root\cimv2")
-' 主処理: WMIの照会結果を処理します。
+' 処理: WMIの照会結果を処理します。
 Set systems = service.ExecQuery("SELECT Caption, Version, BuildNumber FROM Win32_OperatingSystem")
 For Each item In systems
     WScript.Echo "OS=" & item.Caption & " Version=" & item.Version & " Build=" & item.BuildNumber

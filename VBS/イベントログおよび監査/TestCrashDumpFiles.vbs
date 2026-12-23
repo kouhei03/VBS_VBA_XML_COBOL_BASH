@@ -5,13 +5,19 @@
 
 Option Explicit
 
-Dim fileSystem, shell, windowsPath, dumpPath, miniDumpFolder, folder
-Dim fileItem, found
+Dim fileSystem
+Dim shell
+Dim windowsPath
+Dim dumpPath
+Dim miniDumpFolder
+Dim folder
+Dim fileItem
+Dim found
 Set fileSystem = CreateObject("Scripting.FileSystemObject")
 Set shell = CreateObject("WScript.Shell")
 windowsPath = shell.ExpandEnvironmentStrings("%SystemRoot%")
 
-' [処理解説] 標準のMEMORY.DMPとMinidumpフォルダーの存在を確認します。
+' 処理解説: 標準のMEMORY.DMPとMinidumpフォルダーの存在を確認します。
 dumpPath = fileSystem.BuildPath(windowsPath, "MEMORY.DMP")
 If fileSystem.FileExists(dumpPath) Then
     WScript.Echo "Memory dump exists: " & dumpPath

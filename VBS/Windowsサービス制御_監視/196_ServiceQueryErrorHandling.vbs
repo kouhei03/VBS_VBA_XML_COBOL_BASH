@@ -5,7 +5,11 @@
 
 ' WMI照会の失敗を明示的に報告する読み取り専用エラーハンドリング例です。
 Option Explicit
-Dim service, services, errorNumber, errorDescription
+
+Dim service
+Dim services
+Dim errorNumber
+Dim errorDescription
 On Error Resume Next
 Set service = GetObject("winmgmts:\\.\root\cimv2")
 If Err.Number <> 0 Then
@@ -15,7 +19,7 @@ If Err.Number <> 0 Then
     WScript.Echo "WMI connection failed: " & errorNumber & " " & errorDescription
     WScript.Quit 1
 End If
-' [処理解説] WMIの Win32_Service を照会し、Name を取得します。
+' 処理解説: WMIの Win32_Service を照会し、Name を取得します。
 Set services = service.ExecQuery("SELECT Name FROM Win32_Service")
 If Err.Number <> 0 Then
     errorNumber = Err.Number

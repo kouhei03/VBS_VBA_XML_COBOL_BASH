@@ -6,8 +6,12 @@
 
 Option Explicit
 
-Dim logName, service, logs, logItem, found
-' [処理解説] 必要な引数の数が合わない場合、使い方を表示して終了します。
+Dim logName
+Dim service
+Dim logs
+Dim logItem
+Dim found
+' 処理解説: 必要な引数の数が合わない場合、使い方を表示して終了します。
 If WScript.Arguments.Count <> 1 Then
     WScript.Echo "Usage: cscript //nologo 146_EventLogClearPreflight.vbs <System|Application|Security>"
     WScript.Quit 2
@@ -19,7 +23,7 @@ If Not IsAllowedLog(logName) Then
 End If
 
 Set service = GetObject("winmgmts:\\.\root\cimv2")
-' [処理解説] WMIの Win32_NTEventLogFile を照会し、Name, FileSize, MaxFileSize, OverwritePolicy を取得します。
+' 処理解説: WMIの Win32_NTEventLogFile を照会し、Name, FileSize, MaxFileSize, OverwritePolicy を取得します。
 Set logs = service.ExecQuery( _
     "SELECT Name, FileSize, MaxFileSize, OverwritePolicy FROM Win32_NTEventLogFile " & _
     "WHERE Name='" & logName & "'")

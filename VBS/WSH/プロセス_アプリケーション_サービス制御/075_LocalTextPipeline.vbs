@@ -1,9 +1,17 @@
-' 概要: 外部ツールを起動せず、テキストを読み込み→キーワード抽出→新規ファイル出力します。
+' ファイル概要: 外部ツールを起動せず、テキストを読み込み→キーワード抽出→新規ファイル出力します。
 ' 実行方法: Usage: cscript //nologo 075_LocalTextPipeline.vbs <input.txt> <new-output.txt> <keyword>
-' 処理結果: 外部コマンドを使わないテキスト処理パイプライン。処理結果や状態はコンソールに表示されます。
-' コード解説: FileSystemObjectで対象パスを確認し、ファイルやフォルダーを処理します。
+' 実行結果: 外部コマンドを使わないテキスト処理パイプライン。処理結果や状態はコンソールに表示されます。
+' 処理解説: FileSystemObjectで対象パスを確認し、ファイルやフォルダーを処理します。
 Option Explicit
-Dim fso, inputPath, outputPath, keyword, inputFile, outputFile, line, count
+
+Dim fso
+Dim inputPath
+Dim outputPath
+Dim keyword
+Dim inputFile
+Dim outputFile
+Dim line
+Dim count
 ' 引数の数を検証し、誤った呼び出しではUsageを表示して終了します。
 If WScript.Arguments.Count <> 3 Then
     WScript.Echo "Usage: cscript //nologo 075_LocalTextPipeline.vbs <input.txt> <new-output.txt> <keyword>"
@@ -14,7 +22,7 @@ inputPath = fso.GetAbsolutePathName(WScript.Arguments(0))
 outputPath = fso.GetAbsolutePathName(WScript.Arguments(1))
 keyword = WScript.Arguments(2)
 If Not fso.FileExists(inputPath) Or fso.FileExists(outputPath) Or keyword = "" Then WScript.Quit 2
-' 主処理: 入力ファイルを開きます。
+' 処理: 入力ファイルを開きます。
 Set inputFile = fso.OpenTextFile(inputPath, 1, False, -2)
 Set outputFile = fso.CreateTextFile(outputPath, False, True)
 count = 0

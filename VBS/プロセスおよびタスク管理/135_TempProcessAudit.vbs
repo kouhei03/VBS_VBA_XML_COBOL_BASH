@@ -4,9 +4,16 @@
 ' 実行結果: TEMP配下の実行中プロセス監査処理の結果やエラーをコンソールに表示します。
 
 Option Explicit
-Dim service, processes, process, shell, tempPath, pathValue, found
+
+Dim service
+Dim processes
+Dim process
+Dim shell
+Dim tempPath
+Dim pathValue
+Dim found
 Set service = GetObject("winmgmts:\\.\root\cimv2")
-' [処理解説] WMIの Win32_Process を照会し、Name,ProcessId,ExecutablePath,CreationDate を取得します。
+' 処理解説: WMIの Win32_Process を照会し、Name,ProcessId,ExecutablePath,CreationDate を取得します。
 Set processes = service.ExecQuery("SELECT Name,ProcessId,ExecutablePath,CreationDate FROM Win32_Process")
 Set shell = CreateObject("WScript.Shell")
 tempPath = LCase(shell.ExpandEnvironmentStrings("%TEMP%"))

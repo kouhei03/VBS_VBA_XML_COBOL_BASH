@@ -4,13 +4,19 @@
 ' 実行結果: IEとEdgeのホームページ設定を確認する処理の結果やエラーをコンソールに表示します。
 
 Option Explicit
-Dim registry, result, value, item, subKey, valueName
+
+Dim registry
+Dim result
+Dim value
+Dim item
+Dim subKey
+Dim valueName
 Set registry = GetObject("winmgmts:{impersonationLevel=impersonate}!\\.\root\default:StdRegProv")
 For Each item In Array("IE", "Edge")
     If item = "IE" Then
         subKey = "Software\Microsoft\Internet Explorer\Main"
         valueName = "Start Page"
-        ' [処理解説] 指定した型のレジストリ値をStdRegProvから取得します。
+        ' 処理解説: 指定した型のレジストリ値をStdRegProvから取得します。
         result = registry.GetStringValue(&H80000001, subKey, valueName, value)
     Else
         subKey = "SOFTWARE\Policies\Microsoft\Edge"

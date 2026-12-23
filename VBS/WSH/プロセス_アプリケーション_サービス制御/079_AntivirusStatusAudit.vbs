@@ -1,11 +1,14 @@
-' 概要: SecurityCenter2が公開するウイルス対策製品の状態を照会します。保護機能は変更しません。
+' ファイル概要: SecurityCenter2が公開するウイルス対策製品の状態を照会します。保護機能は変更しません。
 ' 実行方法: cscript //nologo 079_AntivirusStatusAudit.vbs
-' 処理結果: SecurityCenter2の製品状態照会。処理結果や状態はコンソールに表示されます。
-' コード解説: WMIの照会結果を列挙し、条件に一致する情報を処理します。
+' 実行結果: SecurityCenter2の製品状態照会。処理結果や状態はコンソールに表示されます。
+' 処理解説: WMIの照会結果を列挙し、条件に一致する情報を処理します。
 Option Explicit
-Dim securityCenter, products, product
+
+Dim securityCenter
+Dim products
+Dim product
 Set securityCenter = GetObject("winmgmts:\\.\root\SecurityCenter2")
-' 主処理: WMIの照会結果を処理します。
+' 処理: WMIの照会結果を処理します。
 Set products = securityCenter.ExecQuery("SELECT displayName, productState, timestamp FROM AntiVirusProduct")
 For Each product In products
     WScript.Echo product.displayName & vbTab & "State=" & product.productState & vbTab & "Updated=" & product.timestamp

@@ -1,15 +1,18 @@
-' 概要: 指定テキストを固定のNotepadアプリで開きます。任意コマンドは実行しません。
+' ファイル概要: 指定テキストを固定のNotepadアプリで開きます。任意コマンドは実行しません。
 ' 実行方法: Usage: cscript //nologo 053_OpenTextFileInNotepad.vbs <text-file>
-' 処理結果: 指定ファイルを固定のNotepadで開く。処理結果や状態はコンソールに表示されます。
-' コード解説: FileSystemObjectで対象パスを確認し、ファイルやフォルダーを処理します。
+' 実行結果: 指定ファイルを固定のNotepadで開く。処理結果や状態はコンソールに表示されます。
+' 処理解説: FileSystemObjectで対象パスを確認し、ファイルやフォルダーを処理します。
 Option Explicit
-Dim fso, path, shell
+
+Dim fso
+Dim path
+Dim shell
 ' 引数の数を検証し、誤った呼び出しではUsageを表示して終了します。
 If WScript.Arguments.Count <> 1 Then
     WScript.Echo "Usage: cscript //nologo 053_OpenTextFileInNotepad.vbs <text-file>"
     WScript.Quit 2
 End If
-' 主処理: 指定ファイルを固定のNotepadで開く。
+' 処理: 指定ファイルを固定のNotepadで開く。
 Set fso = CreateObject("Scripting.FileSystemObject")
 path = fso.GetAbsolutePathName(WScript.Arguments(0))
 If Not fso.FileExists(path) Then

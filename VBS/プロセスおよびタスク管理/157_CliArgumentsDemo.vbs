@@ -5,9 +5,10 @@
 ' 実行結果: コマンドライン引数表示デモ処理の結果やエラーをコンソールに表示します。
 
 Option Explicit
+
 Dim i
 WScript.Echo "Argument count=" & WScript.Arguments.Count
-' [処理解説] 引数は0から始まる番号で取得します。
+' 処理解説: 引数は0から始まる番号で取得します。
 For i=0 To WScript.Arguments.Count-1
     WScript.Echo "Argument " & i & "=" & WScript.Arguments(i)
 Next

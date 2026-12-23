@@ -5,10 +5,14 @@
 ' 実行結果: ドロップファイルのメタデータ取得処理の結果やエラーをコンソールに表示します。
 
 Option Explicit
-Dim fso, i, path, file
+
+Dim fso
+Dim i
+Dim path
+Dim file
 Set fso=CreateObject("Scripting.FileSystemObject")
 If WScript.Arguments.Count=0 Then WScript.Echo "Drop one or more files onto the script or pass file paths.": WScript.Quit 2
-' [処理解説] 各引数をファイルパスとして確認し、存在するファイルのメタデータを表示します。
+' 処理解説: 各引数をファイルパスとして確認し、存在するファイルのメタデータを表示します。
 For i=0 To WScript.Arguments.Count-1
     path=WScript.Arguments(i)
     If fso.FileExists(path) Then

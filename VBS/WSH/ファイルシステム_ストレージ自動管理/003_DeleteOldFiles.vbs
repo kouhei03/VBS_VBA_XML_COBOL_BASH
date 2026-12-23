@@ -1,9 +1,14 @@
-' 概要: 指定日数より古いファイルの削除候補を表示します。DELETE指定時のみ削除します。
+' ファイル概要: 指定日数より古いファイルの削除候補を表示します。DELETE指定時のみ削除します。
 ' 実行方法: Usage: cscript //nologo 003_DeleteOldFiles.vbs <folder> <days> [DELETE]
-' 処理結果: 古いファイルの表示／明示指定時の削除。処理結果や状態はコンソールに表示されます。
-' コード解説: FileSystemObjectで対象パスを確認し、ファイルやフォルダーを処理します。
+' 実行結果: 古いファイルの表示／明示指定時の削除。処理結果や状態はコンソールに表示されます。
+' 処理解説: FileSystemObjectで対象パスを確認し、ファイルやフォルダーを処理します。
 Option Explicit
-Dim fso, root, days, mode, cutoff
+
+Dim fso
+Dim root
+Dim days
+Dim mode
+Dim cutoff
 ' 引数の数を検証し、誤った呼び出しではUsageを表示して終了します。
 If WScript.Arguments.Count < 2 Or WScript.Arguments.Count > 3 Then
     WScript.Echo "Usage: cscript //nologo 003_DeleteOldFiles.vbs <folder> <days> [DELETE]"
@@ -26,12 +31,13 @@ cutoff = DateAdd("d", -days, Now)
 ScanFolder fso.GetFolder(root)
 If mode <> "DELETE" Then WScript.Echo "Preview only; append DELETE to remove listed files."
 Sub ScanFolder(folder)
-    Dim file, child
-    ' 主処理: 対象の一覧を1件ずつ処理します。
+    Dim file
+    Dim child
+    ' 処理: 対象の一覧を1件ずつ処理します。
     For Each file In folder.Files
         If file.DateLastModified < cutoff Then
             WScript.Echo file.Path
-            ' 主処理: 条件に一致した対象を削除します。
+            ' 処理: 条件に一致した対象を削除します。
             If mode = "DELETE" Then file.Delete True
         End If
     Next

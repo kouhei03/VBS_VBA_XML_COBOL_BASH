@@ -5,7 +5,18 @@
 ' 実行結果: しきい値超過判定用データ（通知なし）処理の結果やエラーをコンソールに表示します。
 
 Option Explicit
-Dim service, systems, memories, system, memory, totalBytes, availableBytes, threshold, usedPercent, hasTotal, hasAvailable
+
+Dim service
+Dim systems
+Dim memories
+Dim system
+Dim memory
+Dim totalBytes
+Dim availableBytes
+Dim threshold
+Dim usedPercent
+Dim hasTotal
+Dim hasAvailable
 If WScript.Arguments.Count > 1 Then
     WScript.Echo "Usage: cscript //nologo 064_MemoryThresholdData.vbs [threshold-percent]"
     WScript.Quit 2
@@ -25,9 +36,9 @@ If WScript.Arguments.Count = 1 Then
     End If
 End If
 Set service = GetObject("winmgmts:\\.\root\cimv2")
-' [処理解説] WMIの Win32_ComputerSystem を照会し、TotalPhysicalMemory を取得します。
+' 処理解説: WMIの Win32_ComputerSystem を照会し、TotalPhysicalMemory を取得します。
 Set systems = service.ExecQuery("SELECT TotalPhysicalMemory FROM Win32_ComputerSystem")
-' [処理解説] WMIの Win32_PerfFormattedData_PerfOS_Memory を照会し、AvailableBytes を取得します。
+' 処理解説: WMIの Win32_PerfFormattedData_PerfOS_Memory を照会し、AvailableBytes を取得します。
 Set memories = service.ExecQuery("SELECT AvailableBytes FROM Win32_PerfFormattedData_PerfOS_Memory")
 For Each system In systems
     totalBytes = CDbl(system.TotalPhysicalMemory)

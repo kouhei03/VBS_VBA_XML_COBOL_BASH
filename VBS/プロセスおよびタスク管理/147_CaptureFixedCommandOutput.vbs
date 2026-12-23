@@ -4,9 +4,13 @@
 ' 実行結果: 固定コマンドの出力/エラー取得例処理の結果やエラーをコンソールに表示します。
 
 Option Explicit
-Dim shell, process, outputText, errorText
+
+Dim shell
+Dim process
+Dim outputText
+Dim errorText
 Set shell=CreateObject("WScript.Shell")
-' [処理解説] 外部プロセスを起動し、出力ストリームと終了コードを取得できるオブジェクトを受け取ります。
+' 処理解説: 外部プロセスを起動し、出力ストリームと終了コードを取得できるオブジェクトを受け取ります。
 Set process=shell.Exec("cmd.exe /c ver")
 outputText=""
 errorText=""

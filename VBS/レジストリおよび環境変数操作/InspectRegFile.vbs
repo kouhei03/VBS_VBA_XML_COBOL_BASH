@@ -5,8 +5,14 @@
 ' 実行結果: REGファイルのヘッダーとキーセクション数を確認する（インポートなし）処理の結果やエラーをコンソールに表示します。
 
 Option Explicit
-Dim fso, file, filePath, firstLine, sectionCount, line
-' [処理解説] 必要な引数の数が合わない場合、使い方を表示して終了します。
+
+Dim fso
+Dim file
+Dim filePath
+Dim firstLine
+Dim sectionCount
+Dim line
+' 処理解説: 必要な引数の数が合わない場合、使い方を表示して終了します。
 If WScript.Arguments.Count <> 1 Then
     WScript.Echo "Usage: cscript //nologo InspectRegFile.vbs <reg-file>"
     WScript.Quit 2

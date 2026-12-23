@@ -1,9 +1,19 @@
-' 概要: 単純な1行1レコードCSV向け。引用符内のカンマ／改行を含むCSVは対象外です。
+' ファイル概要: 単純な1行1レコードCSV向け。引用符内のカンマ／改行を含むCSVは対象外です。
 ' 実行方法: Usage: cscript //nologo 006_FilterCsvColumn.vbs <input.csv> <output.csv> <1-based-column> <value>
-' 処理結果: 指定列の値によるCSV行抽出。処理結果や状態はコンソールに表示されます。
-' コード解説: FileSystemObjectで対象パスを確認し、ファイルやフォルダーを処理します。
+' 実行結果: 指定列の値によるCSV行抽出。処理結果や状態はコンソールに表示されます。
+' 処理解説: FileSystemObjectで対象パスを確認し、ファイルやフォルダーを処理します。
 Option Explicit
-Dim fso, inputPath, outputPath, columnNo, expected, inputFile, outputFile, line, fields, rowNo
+
+Dim fso
+Dim inputPath
+Dim outputPath
+Dim columnNo
+Dim expected
+Dim inputFile
+Dim outputFile
+Dim line
+Dim fields
+Dim rowNo
 ' 引数の数を検証し、誤った呼び出しではUsageを表示して終了します。
 If WScript.Arguments.Count <> 4 Then
     WScript.Echo "Usage: cscript //nologo 006_FilterCsvColumn.vbs <input.csv> <output.csv> <1-based-column> <value>"
@@ -16,7 +26,7 @@ If Not fso.FileExists(inputPath) Or fso.FileExists(outputPath) Or Not IsNumeric(
 columnNo = CLng(WScript.Arguments(2))
 If columnNo < 1 Then WScript.Quit 2
 expected = WScript.Arguments(3)
-' 主処理: 入力ファイルを開きます。
+' 処理: 入力ファイルを開きます。
 Set inputFile = fso.OpenTextFile(inputPath, 1, False, -2)
 Set outputFile = fso.CreateTextFile(outputPath, False, True)
 rowNo = 0
@@ -27,7 +37,7 @@ Do Until inputFile.AtEndOfStream
         If columnNo > UBound(fields) + 1 Then
             inputFile.Close
             outputFile.Close
-            ' 主処理: 条件に一致した対象を削除します。
+            ' 処理: 条件に一致した対象を削除します。
             fso.DeleteFile outputPath, True
             WScript.Echo "Column is outside the header."
             WScript.Quit 2

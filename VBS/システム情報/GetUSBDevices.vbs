@@ -5,9 +5,12 @@
 
 Option Explicit
 
-Dim service, devices, device, found
+Dim service
+Dim devices
+Dim device
+Dim found
 Set service = GetObject("winmgmts:\\.\root\cimv2")
-' [処理解説] WMIの Win32_PnPEntity を照会し、Name, Manufacturer, Status を取得します。
+' 処理解説: WMIの Win32_PnPEntity を照会し、Name, Manufacturer, Status を取得します。
 Set devices = service.ExecQuery( _
     "SELECT Name, Manufacturer, Status FROM Win32_PnPEntity " & _
     "WHERE PNPClass='USB'")

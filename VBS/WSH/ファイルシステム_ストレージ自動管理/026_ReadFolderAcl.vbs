@@ -1,9 +1,14 @@
-' 概要: icaclsで指定ファイル／フォルダーのACLを照会します（変更は行いません）。
+' ファイル概要: icaclsで指定ファイル／フォルダーのACLを照会します（変更は行いません）。
 ' 実行方法: Usage: cscript //nologo 026_ReadFolderAcl.vbs <file-or-folder>
-' 処理結果: `icacls`によるACL照会。処理結果や状態はコンソールに表示されます。
-' コード解説: 外部コマンドの標準出力・標準エラーを読み取って結果を処理します。
+' 実行結果: `icacls`によるACL照会。処理結果や状態はコンソールに表示されます。
+' 処理解説: 外部コマンドの標準出力・標準エラーを読み取って結果を処理します。
 Option Explicit
-Dim fso, path, shell, process, line
+
+Dim fso
+Dim path
+Dim shell
+Dim process
+Dim line
 ' 引数の数を検証し、誤った呼び出しではUsageを表示して終了します。
 If WScript.Arguments.Count <> 1 Then
     WScript.Echo "Usage: cscript //nologo 026_ReadFolderAcl.vbs <file-or-folder>"
@@ -13,7 +18,7 @@ Set fso = CreateObject("Scripting.FileSystemObject")
 path = fso.GetAbsolutePathName(WScript.Arguments(0))
 If Not fso.FileExists(path) And Not fso.FolderExists(path) Then WScript.Quit 2
 Set shell = CreateObject("WScript.Shell")
-' 主処理: 外部コマンドの出力を読み取ります。
+' 処理: 外部コマンドの出力を読み取ります。
 Set process = shell.Exec("icacls.exe """ & path & """")
 Do While Not process.StdOut.AtEndOfStream
     line = process.StdOut.ReadLine

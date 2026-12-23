@@ -1,10 +1,20 @@
-' 概要: コピー／移動時に同名ファイルを避け、未使用の番号付き名前を選びます。
+' ファイル概要: コピー／移動時に同名ファイルを避け、未使用の番号付き名前を選びます。
 ' 実行方法: Usage: cscript //nologo 013_CopyMoveNoClobber.vbs <file> <destination-folder> <copy|move> [APPLY]
-' 処理結果: 衝突を避けるコピー／移動。処理結果や状態はコンソールに表示されます。
-' コード解説: FileSystemObjectで対象パスを確認し、ファイルやフォルダーを処理します。
+' 実行結果: 衝突を避けるコピー／移動。処理結果や状態はコンソールに表示されます。
+' 処理解説: FileSystemObjectで対象パスを確認し、ファイルやフォルダーを処理します。
 ' 補足: 操作はAPPLY指定時だけ実行します。
 Option Explicit
-Dim fso, source, destination, action, mode, file, newPath, i, ext, stem
+
+Dim fso
+Dim source
+Dim destination
+Dim action
+Dim mode
+Dim file
+Dim newPath
+Dim i
+Dim ext
+Dim stem
 ' 引数の数を検証し、誤った呼び出しではUsageを表示して終了します。
 If WScript.Arguments.Count < 3 Or WScript.Arguments.Count > 4 Then
     WScript.Echo "Usage: cscript //nologo 013_CopyMoveNoClobber.vbs <file> <destination-folder> <copy|move> [APPLY]"
@@ -35,7 +45,7 @@ Do While fso.FileExists(newPath)
 Loop
 WScript.Echo action & ": " & source & " -> " & newPath
 If mode = "APPLY" Then
-    ' 主処理: 対象をコピーします。
+    ' 処理: 対象をコピーします。
     If action = "copy" Then fso.CopyFile source, newPath, False
     If action = "move" Then fso.MoveFile source, newPath
 Else

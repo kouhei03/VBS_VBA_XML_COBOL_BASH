@@ -4,12 +4,19 @@
 ' 実行結果: 現在のプロセスPATHの重複を確認する処理の結果やエラーをコンソールに表示します。
 
 Option Explicit
-Dim shell, pathValue, entries, seen, entry, normalized, foundDuplicate
+
+Dim shell
+Dim pathValue
+Dim entries
+Dim seen
+Dim entry
+Dim normalized
+Dim foundDuplicate
 Set shell = CreateObject("WScript.Shell")
-' [処理解説] 環境変数は現在のプロセスのスコープを参照します。
+' 処理解説: 環境変数は現在のプロセスのスコープを参照します。
 pathValue = shell.Environment("PROCESS")("PATH")
 Set seen = CreateObject("Scripting.Dictionary")
-' [処理解説] 辞書のキーは大文字・小文字を区別せず照合します。
+' 処理解説: 辞書のキーは大文字・小文字を区別せず照合します。
 seen.CompareMode = vbTextCompare
 foundDuplicate = False
 entries = Split(pathValue, ";")
